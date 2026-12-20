@@ -1,11 +1,22 @@
 import { z } from 'zod';
 
-const authConfigSchema = z.object({
-  OIDC_ISSUER: z.url(),
-  OIDC_CLIENT_ID: z.string().min(1),
-  OIDC_CLIENT_SECRET: z.string().min(1),
-  OIDC_REDIRECT_URI: z.url(),
+const httpUrl = z.url({ protocol: /^https?$/ });
+
+const authEnvSchema = z.object({
+  OIDC_ISSUER: httpUrl,
+  OIDC_CLIENT_ID: z.string().trim().min(1),
+  OIDC_CLIENT_SECRET: z
+    .string()
+    .trim()
+    .min(1)
+    .refine(
+      (value) => !/^<.*>$/.test(value),
+      'must be the real client secret, not a placeholder',
+    ),
+  OIDC_REDIRECT_URI: httpUrl,
 });
+
+type AuthEnv = z.infer<typeof authEnvSchema>;
 
 export interface AuthConfig {
   issuer: string;
@@ -27,7 +38,20 @@ export function getAuthConfig(): AuthConfig {
     return cachedConfig;
   }
 
-  const env = authConfigSchema.parse(process.env);
+  const parsed = authEnvSchema.safeParse(process.env);
+
+  if (!parsed.success) {
+    // Only variable names and reasons are reported, never their values.
+    const problems = parsed.error.issues
+      .map((issue) => `  - ${issue.path.join('.')}: ${issue.message}`)
+      .join('\n');
+
+    throw new Error(
+      `Invalid OIDC configuration. Check the OIDC_* variables in frontend/.env:\n${problems}`,
+    );
+  }
+
+  const env: AuthEnv = parsed.data;
 
   cachedConfig = {
     issuer: env.OIDC_ISSUER,
