@@ -5,7 +5,7 @@
     "jsx": "react-jsx",
     "module": "ESNext",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
+    "types": ["vite/client", "node"],
 
     /* Bundler mode */
     "moduleResolution": "bundler",
@@ -34,7 +34,8 @@
       "$enums/*": ["./src/enums/*"],
       "$lib/*": ["./src/lib/*"],
       "$queries/*": ["./src/queries/*"],
-      "$clients/*": ["./src/clients/*"]
+      "$clients/*": ["./src/clients/*"],
+      "$server/*": ["./src/server/*"]
     }
   }
 }

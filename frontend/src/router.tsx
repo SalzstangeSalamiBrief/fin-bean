@@ -3,14 +3,14 @@ import { routeTree } from './routeTree.gen';
 
 import { deLocalizeUrl, localizeUrl } from '$paraglide/runtime';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
-import { getContext } from './integrations/tanstack-query/root-provider';
+import { getQueryClient } from './integrations/tanstack-query/root-provider';
 
 export function getRouter() {
-  const context = getContext();
+  const queryClient = getQueryClient();
 
   const router = createTanStackRouter({
     routeTree,
-    context,
+    context: { queryClient },
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
@@ -20,7 +20,7 @@ export function getRouter() {
     },
   });
 
-  setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient });
+  setupRouterSsrQueryIntegration({ router, queryClient: queryClient });
 
   return router;
 }

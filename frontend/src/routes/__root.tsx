@@ -5,6 +5,7 @@ import {
   HeadContent,
   Scripts,
   createRootRouteWithContext,
+  redirect,
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { Camera } from 'lucide-react';
@@ -15,6 +16,7 @@ import appCss from '../styles.css?url';
 
 import ParaglideLocaleSwitcher from '$components/LocaleSwitcher';
 import { m } from '$paraglide/messages';
+import { getCurrentUser } from '$server/auth/auth.functions';
 import type { QueryClient } from '@tanstack/react-query';
 
 interface MyRouterContext {
@@ -22,12 +24,23 @@ interface MyRouterContext {
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     // Other redirect strategies are possible; see
     // https://github.com/TanStack/router/tree/main/examples/react/paraglide#offline-redirect
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', getLocale());
     }
+
+    // Backend-for-frontend: the server owns the OIDC session. The browser only
+    // learns who the user is; tokens and the client secret never reach it.
+    const user = await getCurrentUser();
+    if (!user) {
+      throw redirect({
+        href: `/api/auth/login?returnTo=${encodeURIComponent(location.href)}`,
+      });
+    }
+
+    return { user };
   },
 
   head: () => ({
@@ -55,6 +68,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 // oxlint-disable-next-line react/only-export-components
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const { user } = Route.useRouteContext();
+
   return (
     <html lang={getLocale()}>
       <head>
@@ -65,7 +80,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Theme>
           {children}
           <ParaglideLocaleSwitcher />
-          <h1 className='bg-red-700'>{m.helloWorld()}</h1>
+          <h1 className='bg-red-700'>
+            {m.helloWorld()} {user.name}
+          </h1>
           <Button>Hello world</Button>
           <Camera />
         </Theme>
