@@ -1,7 +1,13 @@
+using FinBean.Exceptions.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
-namespace FinBean.Api;
+
+
+namespace FinBean.Exceptions.Middlewares;
 
 /// <summary>
 /// Converts unhandled exceptions into ProblemDetails responses. Exception details are only
@@ -21,24 +27,29 @@ public class ExceptionHandlerMiddleware(
             httpContext.Request.Path);
 
         httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
+    // TODO CHECK SECURITY CONSIDERATION => DONT BLEED INTERNAL ERRORS INTO THE RESPONSE 
+    var responseException = exception switch
+    {
+        FinBeanBaseException finBeanException => finBeanException.ToProblemDetails(),
+        _ => GetDefaultException()
+    };
 
-        var problemDetails = new ProblemDetails
-        {
-            Status = StatusCodes.Status500InternalServerError,
-            Title = "An unexpected error occurred.",
-            Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}",
-        };
-
-        if (environment.IsDevelopment())
-        {
-            problemDetails.Detail = exception.ToString();
-        }
-
+            
+        httpContext.Response.StatusCode = responseException.Status ?? StatusCodes.Status500InternalServerError;
         return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = httpContext,
             Exception = exception,
-            ProblemDetails = problemDetails,
+            ProblemDetails = responseException,
         });
+    }
+
+    private ProblemDetails GetDefaultException()
+    {
+        return new ProblemDetails
+        {
+            Status = StatusCodes.Status500InternalServerError,
+            Title = "An unexpected error occurred.",
+        };
     }
 }

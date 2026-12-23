@@ -6,12 +6,14 @@ import {
 import { randomBytes } from 'node:crypto';
 import * as client from 'openid-client';
 import { getOidcConfig } from './oidc.server';
+import { parseRoles, type AppRole } from './roles';
 
 export interface SessionUser {
   sub: string;
   email?: string;
   name?: string;
   preferredUsername?: string;
+  roles: AppRole[];
 }
 
 type TokenSet = Awaited<ReturnType<typeof client.authorizationCodeGrant>>;
@@ -51,22 +53,35 @@ const loginTransactions = (globalStore.__finbeanLoginTransactions ??= new Map<
   LoginTransaction
 >());
 
-const isProduction = () => process.env.NODE_ENV === 'production';
+function isProduction() {
+  return process.env.NODE_ENV === 'production';
+}
+
 // The __Host- prefix requires Secure, so it is only used in production.
-const cookieName = (name: string) =>
-  `${isProduction() ? '__Host-' : ''}${name}`;
-const cookieOptions = () =>
-  ({
+function cookieName(name: string) {
+  return `${isProduction() ? '__Host-' : ''}${name}`;
+}
+
+function cookieOptions() {
+  return {
     httpOnly: true,
     secure: isProduction(),
     sameSite: 'lax',
     path: '/',
-  }) as const;
+  } as const;
+}
 
-const sessionCookie = () => cookieName('finbean_session');
-const loginCookie = () => cookieName('finbean_login');
+function sessionCookie() {
+  return cookieName('finbean_session');
+}
 
-const newId = () => randomBytes(32).toString('base64url');
+function loginCookie() {
+  return cookieName('finbean_login');
+}
+
+function newId() {
+  return randomBytes(32).toString('base64url');
+}
 
 function purgeExpired() {
   const now = Date.now();
@@ -149,6 +164,7 @@ export function startSession(tokens: TokenSet) {
       email: claimAsString(claims, 'email'),
       name: claimAsString(claims, 'name'),
       preferredUsername: claimAsString(claims, 'preferred_username'),
+      roles: parseRoles(claims.roles),
     },
     accessToken: tokens.access_token,
     refreshToken: tokens.refresh_token,

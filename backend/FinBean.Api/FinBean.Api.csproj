@@ -20,5 +20,6 @@
         <ProjectReference Include="..\FinBean.Authentication\FinBean.Authentication.csproj" />
         <ProjectReference Include="..\FinBean.Core\FinBean.Core.csproj" />
         <ProjectReference Include="..\FinBean.Database\FinBean.Database.csproj" />
+        <ProjectReference Include="..\FinBean.Exceptions\FinBean.Exceptions.csproj" />
     </ItemGroup>
 </Project>

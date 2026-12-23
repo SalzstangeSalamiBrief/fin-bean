@@ -1,5 +1,4 @@
 ﻿using FinBean.Authentication.Services;
-using FinBean.Core;
 using FinBean.Database;
 using FinBean.Database.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -7,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace FinBean.Api.Controllers;
-
+// TODO REMOVE
 [Authorize]
 [ApiController]
 [Route("[controller]/[action]")]

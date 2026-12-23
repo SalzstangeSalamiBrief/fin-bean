@@ -12,5 +12,6 @@ End-to-end authentication and user account lifecycle handled via Keycloak: regis
 - User can delete their account; deletion triggers the GDPR cascade delete of their app data.
 - The authenticated identity is consistently mapped to the app user across frontend and backend.
 - Users can only access and manipulate their own data; unauthenticated access is rejected.
+- Accounts have the role `User`, `Admin` or both (at least one); new registrations get `User`. Roles are available to the frontend and enforced by the backend from the token.
 
 ## implementation

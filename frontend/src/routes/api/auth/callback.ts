@@ -7,11 +7,12 @@ import {
   startSession,
 } from '$server/auth/session.server';
 
-const failure = (message: string) =>
-  new Response(message, {
+function failure(message: string) {
+  return new Response(message, {
     status: 400,
     headers: { 'Cache-Control': 'no-store' },
   });
+}
 
 export const Route = createFileRoute('/api/auth/callback')({
   server: {

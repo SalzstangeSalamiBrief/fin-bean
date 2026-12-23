@@ -23,5 +23,15 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): 
         modelBuilder.Entity<UserProfile>()
             .HasIndex(up => up.KeycloakUserId)
             .IsUnique();
+
+        modelBuilder.Entity<AnxietySituation>()
+            .HasKey(a => a.Id);
+        modelBuilder.Entity<AnxietySituation>()
+            .HasMany(situation => situation.AnxietySituationSnapshots)
+            .WithOne(situationSnapshot => situationSnapshot.Situation)
+            .HasForeignKey(snapshot => snapshot.SituationId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
+
     }
 }

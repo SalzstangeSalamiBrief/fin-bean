@@ -117,6 +117,7 @@ Other features will have their own projects
   - current user identity is resolved from validated token claims via an `ICurrentUserService` abstraction (`FinBean.Core`), never trusted from request input/headers
   - every data access path scopes queries/writes to the authenticated user's own data — no endpoint returns or mutates another user's rows
   - protected endpoints are explicitly marked `[Authorize]`; anonymous endpoints are the exception and must be justified
+  - roles `User` and `Admin` are Keycloak realm roles, delivered in the access token as the `roles` claim (set as `RoleClaimType`); constants live in `AppRoles`; restrict endpoints with `[Authorize(Roles = AppRoles.Admin)]`
 - error handling
   - all error responses use the ASP.NET Core ProblemDetails standard (`AddProblemDetails()` + exception/status-code middleware)
 - openapi

@@ -45,6 +45,7 @@ public static class AuthenticationDi
                         ValidateAudience = true,
                         ValidAudience = options.Audience,
                         ValidateLifetime = true,
+                        RoleClaimType = AppRoles.ClaimType,
                     };
                 });
 

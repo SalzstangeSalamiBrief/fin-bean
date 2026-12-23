@@ -9,6 +9,7 @@ A personal finance tracking app. Authentication and user management (register, u
 ### Users & Profile
 
 - User accounts managed via Keycloak (add/update/delete)
+- Two roles exist: `User` and `Admin`. An account has at least one of them and can have both. New registrations get `User` by default; `Admin` is assigned in Keycloak
 - Each user selects a single currency in their profile settings; all their amounts (salary, expenses, goals) use that currency
 - User can opt in to "Spending Feedback" in their profile and fill out a questionnaire to build a spending profile
 - Deleting a user's Keycloak account cascades to delete all their app data (expenses, goals, spending profile) for GDPR compliance

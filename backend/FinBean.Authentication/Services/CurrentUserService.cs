@@ -21,4 +21,14 @@ public class CurrentUserService(IHttpContextAccessor httpContextAccessor)
     public string? UserId =>
         httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier)
         ?? httpContextAccessor.HttpContext?.User.FindFirstValue("sub");
+
+    /// <summary>
+    /// The roles of the authenticated user taken from the validated token (see <see cref="AppRoles"/>).
+    /// </summary>
+    public IReadOnlyCollection<string> Roles =>
+        httpContextAccessor.HttpContext?.User.FindAll(AppRoles.ClaimType).Select(c => c.Value).ToArray() ?? [];
+
+    public bool IsInRole(string role) => httpContextAccessor.HttpContext?.User.IsInRole(role) ?? false;
+
+    public bool IsAdmin => IsInRole(AppRoles.Admin);
 }

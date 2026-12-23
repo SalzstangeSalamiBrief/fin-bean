@@ -86,7 +86,8 @@
     "eqeqeq": "error",
     "typescript/return-await": "error",
     "typescript/require-await": "error",
-    "no-plusplus": "error"
+    "no-plusplus": "error",
+    "func-style": ["error", "declaration"]
   },
   "overrides": [
     {

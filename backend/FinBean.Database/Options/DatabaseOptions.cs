@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace FinBean.Database.Options;
-
+// TODO NEW MIGRATION
 public class DatabaseOptions
 {
 

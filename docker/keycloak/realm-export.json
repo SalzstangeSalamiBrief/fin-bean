@@ -9,6 +9,27 @@
   "resetPasswordAllowed": true,
   "editUsernameAllowed": false,
   "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "User", "description": "Regular application user", "composite": false, "clientRole": false },
+      { "name": "Admin", "description": "Application administrator", "composite": false, "clientRole": false },
+      { "name": "offline_access", "description": "${role_offline-access}", "composite": false, "clientRole": false },
+      { "name": "uma_authorization", "description": "${role_uma_authorization}", "composite": false, "clientRole": false },
+      {
+        "name": "default-roles-finbean",
+        "description": "${role_default-roles}",
+        "composite": true,
+        "composites": { "realm": ["User", "offline_access", "uma_authorization"] },
+        "clientRole": false
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-finbean",
+    "description": "${role_default-roles}",
+    "composite": true,
+    "clientRole": false
+  },
   "clients": [
     {
       "clientId": "finbean-frontend",
@@ -38,6 +59,20 @@
             "included.client.audience": "finbean-frontend",
             "id.token.claim": "false",
             "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "false"
           }
         }
       ]

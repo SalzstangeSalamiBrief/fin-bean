@@ -1,5 +1,5 @@
 ﻿namespace FinBean.Database.Models;
-
+// TODO DO I NEED THIS? USE CASE?
 public class UserProfile
 {
     public int Id { get; set; }
