@@ -1,4 +1,5 @@
 ﻿using FinBean.Database.Options;
+using FinBean.Database.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FinBean.Database;
@@ -22,6 +23,13 @@ public static class DatabaseDi
         {
             services.AddDbContext<FinBeanDatabaseContext>();
             return  services;
+        }
+
+        public IServiceCollection AddRepositories()
+        {
+            services.AddScoped<AnxietySituationRepository>();
+            services.AddScoped<AnxietySituationSnapshotRepository>();
+            return services;
         }
     }
 }

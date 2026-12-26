@@ -1,10 +1,8 @@
 namespace FinBean.Database.Models;
 
-public sealed class AnxietySituationSnapshot
+public sealed class AnxietySituationSnapshot: BaseEntity
 {
-    public int Id {get; set; }
-    
-    public string UserId {get; set; }
+    public Guid OwningUserId {get; set; }
 
     public long Rating {get; set;}
 

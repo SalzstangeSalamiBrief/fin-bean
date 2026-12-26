@@ -14,7 +14,7 @@ public class AnxietySituationSnapshotController : ControllerBase
     
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
-    public void CreateAnxietySituationSnapshot(){}
+    public void CreateMyAnxietySituationSnapshot(){}
     
     [HttpPatch]
     [ProducesResponseType(StatusCodes.Status200OK)]

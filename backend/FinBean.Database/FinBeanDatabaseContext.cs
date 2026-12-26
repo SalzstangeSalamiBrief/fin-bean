@@ -8,6 +8,10 @@ namespace FinBean.Database;
 public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): DbContext
 {
     public DbSet<UserProfile> UserProfiles { get; set; }
+    
+    public DbSet<AnxietySituation> AnxietySituations { get; set; }
+    
+    public DbSet<AnxietySituationSnapshot> AnxietySituationSnapshots { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -32,6 +36,38 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): 
             .HasForeignKey(snapshot => snapshot.SituationId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
+    }
+    
+    public override int SaveChanges()
+    {
+        ApplyAuditFields();
+        return base.SaveChanges();
+    }
 
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        ApplyAuditFields();
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void ApplyAuditFields()
+    {
+        var now = DateTime.UtcNow;
+
+        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+        {
+            switch (entry.State)
+            {
+                case EntityState.Added:
+                    entry.Entity.CreatedAt = now;
+                    entry.Entity.UpdatedAt = now;
+                    break;
+
+                case EntityState.Modified:
+                    entry.Property(e => e.CreatedAt).IsModified = false; // never overwrite
+                    entry.Entity.UpdatedAt = now;
+                    break;
+            }
+        }
     }
 }

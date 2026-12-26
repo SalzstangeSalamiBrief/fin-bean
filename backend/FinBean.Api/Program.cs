@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDatabaseOptions();
 builder.Services.AddDatabaseContext();
+builder.Services.AddRepositories();
 builder.Services.AddKeycloakOptions();
 builder.Services.AddKeycloakAuthentication();
 builder.Services.AddCurrentUserService();
