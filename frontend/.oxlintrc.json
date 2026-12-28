@@ -95,6 +95,10 @@
       "files": ["**/*.{js,ts,tsx}"],
       "rules": {
         "@stylistic/quotes": ["error", "single", { "avoidEscape": true }],
+        "@stylistic/padding-line-between-statements": [
+          "error",
+          { "blankLine": "always", "prev": "if", "next": "*" }
+        ],
         "@stylistic/quote-props": ["error", "as-needed"],
         "no-shadow": "warn",
         "no-var": "error",
