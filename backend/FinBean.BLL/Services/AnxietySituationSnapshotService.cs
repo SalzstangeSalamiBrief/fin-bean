@@ -62,7 +62,13 @@ public class AnxietySituationSnapshotService
         }
         
         input.MergeIntoAnxietySituationSnapshot(entityToUpdate);
-        var updateResult =  await _anxietySituationSnapshotRepository.UpdateAsync(entityToUpdate, cancellationToken);
+        await _anxietySituationSnapshotRepository.UpdateAsync(entityToUpdate, cancellationToken);
+        var updateResult =  await _anxietySituationSnapshotRepository.GetByIdAsync(input.Id, cancellationToken);
+        if (updateResult == null)
+        {
+            throw new AnxietySituationSnapshotNotFoundException(input.Id);
+        }
+        
         return updateResult;
     }
     
@@ -75,7 +81,12 @@ public class AnxietySituationSnapshotService
         }
         
         input.MergeIntoAnxietySituationSnapshot(entityToUpdate);
-        var updateResult =  await _anxietySituationSnapshotRepository.UpdateAsync(entityToUpdate, cancellationToken);
+        var updateResult =  await _anxietySituationSnapshotRepository.GetByUserIdAndId(input.UserId, input.Id, cancellationToken);
+        if (updateResult == null)
+        {
+            throw new AnxietySituationSnapshotNotFoundException(input.Id);
+        }
+        
         return updateResult;
     }
 

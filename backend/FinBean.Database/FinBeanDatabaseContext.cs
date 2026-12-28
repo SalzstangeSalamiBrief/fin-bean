@@ -1,4 +1,5 @@
-﻿using FinBean.Database.Models;
+﻿using System.ComponentModel.DataAnnotations;
+using FinBean.Database.Models;
 using FinBean.Database.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -40,14 +41,28 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): 
     
     public override int SaveChanges()
     {
+        ValidateEntities();
         ApplyAuditFields();
         return base.SaveChanges();
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
+        ValidateEntities();
         ApplyAuditFields();
         return base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void ValidateEntities()
+    {
+        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+        {
+            if (entry.Entity is AnxietySituationSnapshot or AnxietySituation
+                && entry.State is EntityState.Added or EntityState.Modified)
+            {
+                Validator.ValidateObject(entry.Entity, new ValidationContext(entry.Entity), validateAllProperties: true);
+            }
+        }
     }
 
     private void ApplyAuditFields()

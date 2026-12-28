@@ -3,7 +3,7 @@ using FinBean.Database.Models;
 
 namespace FinBean.Api.Models.AnxietySituationSnapshots;
 
-public record AnxietySituationSnapshotDto(int Id, long Rating, DateOnly DateOfOccurrence, AnxietySituationDto AnxietySituationDto)
+public record AnxietySituationSnapshotDto(int Id, decimal Rating, DateOnly DateOfOccurrence, AnxietySituationDto AnxietySituationDto)
 {
     public static AnxietySituationSnapshotDto FromAnxietySituation(AnxietySituationSnapshot input)
     {

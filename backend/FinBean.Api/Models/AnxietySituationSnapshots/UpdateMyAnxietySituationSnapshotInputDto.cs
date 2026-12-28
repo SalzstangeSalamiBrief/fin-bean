@@ -1,12 +1,14 @@
+using System.ComponentModel.DataAnnotations;
+using FinBean.Core.Attributes;
 using FinBean.Core.Models.AnxietySituationSnapshot;
 
 namespace FinBean.Api.Models.AnxietySituationSnapshots;
 
 public record UpdateMyAnxietySituationSnapshotInputDto(
-    int Id,
-    long Rating,
-    DateOnly DateOfOccurrence,
-    int SituationId)
+    [Range(1, int.MaxValue)] int Id,
+    [Range(typeof(decimal), "1", "10"), Step(0.5)] decimal Rating,
+    [NotDefault] DateOnly DateOfOccurrence,
+    [Range(1, int.MaxValue)] int SituationId)
 {
     public UpdateMyAnxietySituationSnapshotInput ToUpdateMyAnxietySituationSnapshotInput(Guid userId)
     {

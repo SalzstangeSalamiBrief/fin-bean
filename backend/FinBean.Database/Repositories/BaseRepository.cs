@@ -7,6 +7,8 @@ public class BaseRepository<T> where T: BaseEntity
 {
     protected readonly FinBeanDatabaseContext _context;
     
+    protected virtual IQueryable<T> Query => _context.Set<T>();
+    
     public BaseRepository(FinBeanDatabaseContext context)
     {
         _context = context;
@@ -14,13 +16,13 @@ public class BaseRepository<T> where T: BaseEntity
 
     public async Task<ICollection<T>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var result = await _context.Set<T>().AsNoTracking().ToListAsync(cancellationToken);
+        var result = await Query.AsNoTracking().ToListAsync(cancellationToken);
         return result;
     }
 
     public async Task<T?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var result = await _context.Set<T>().Where(e => e.Id == id).AsNoTracking().FirstOrDefaultAsync(cancellationToken);
+        var result = await Query.AsNoTracking().FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
         return result;
     }
 
