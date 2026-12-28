@@ -25,7 +25,7 @@ public static class DatabaseDi
             return  services;
         }
 
-        public IServiceCollection AddRepositories()
+        public IServiceCollection AddDatabaseRepositories()
         {
             services.AddScoped<AnxietySituationRepository>();
             services.AddScoped<AnxietySituationSnapshotRepository>();

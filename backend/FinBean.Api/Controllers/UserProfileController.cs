@@ -25,8 +25,9 @@ public class UserProfileController : ControllerBase
     [ProducesResponseType(typeof(List<UserProfile>), 200)]
     public async Task<IActionResult> GetUserProfiles()
     {
+        var keycloakUserId = _currentUserService.UserId.ToString();
         var userProfiles = await _context.UserProfiles
-            .Where(up => up.KeycloakUserId == _currentUserService.UserId)
+            .Where(up => up.KeycloakUserId == keycloakUserId)
             .ToListAsync();
 
         return Ok(userProfiles);

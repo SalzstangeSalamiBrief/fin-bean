@@ -16,9 +16,31 @@ public class CurrentUserService(IHttpContextAccessor httpContextAccessor)
     public bool IsAuthenticated => httpContextAccessor.HttpContext?.User.Identity?.IsAuthenticated ?? false;
 
     /// <summary>
-    /// The authenticated user's identifier (the JWT `sub`/NameIdentifier claim), or <c>null</c> if unauthenticated.
+    /// The authenticated user's identifier (the JWT `sub`/NameIdentifier claim) as a <see cref="Guid"/>.
+    /// Only valid for authenticated requests (e.g. behind <c>[Authorize]</c>); throws otherwise.
     /// </summary>
-    public string? UserId =>
+    /// <exception cref="InvalidOperationException">The user id claim is missing or not a valid GUID.</exception>
+    public Guid UserId
+    {
+        get
+        {
+            var rawUserId = UserIdRaw;
+            if (rawUserId is null)
+            {
+                throw new InvalidOperationException(
+                    "No user id claim found. UserId must only be accessed on authenticated requests.");
+            }
+
+            if (!Guid.TryParse(rawUserId, out var userId))
+            {
+                throw new InvalidOperationException("The user id claim is not a valid GUID.");
+            }
+
+            return userId;
+        }
+    }
+
+    private string? UserIdRaw =>
         httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier)
         ?? httpContextAccessor.HttpContext?.User.FindFirstValue("sub");
 

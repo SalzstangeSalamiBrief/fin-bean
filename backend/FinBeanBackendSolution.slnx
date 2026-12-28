@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FinBean.Api/FinBean.Api.csproj" />
+  <Project Path="FinBean.Authentication/FinBean.Authentication.csproj" />
+  <Project Path="FinBean.Core/FinBean.Core.csproj" />
+  <Project Path="FinBean.Database/FinBean.Database.csproj" />
+  <Project Path="FinBean.Exceptions/FinBean.Exceptions.csproj" />
+</Solution>

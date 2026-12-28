@@ -7,10 +7,19 @@ public class AnxietySituationSnapshotRepository: BaseRepository<AnxietySituation
 {
     public  AnxietySituationSnapshotRepository(FinBeanDatabaseContext context): base(context){}
 
-    public async Task<ICollection<AnxietySituationSnapshot>> GetByUserId(Guid userId)
+    public async Task<ICollection<AnxietySituationSnapshot>> GetAllByUserId(Guid userId, CancellationToken cancellationToken = default)
     {
         return await _context.AnxietySituationSnapshots
             .Where(snapshot => snapshot.OwningUserId == userId)
-            .ToListAsync();
+            .Include(snapshot => snapshot.Situation)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<AnxietySituationSnapshot?> GetByUserIdAndId(Guid userId, int id, CancellationToken cancellationToken = default)
+    {
+        return await _context.AnxietySituationSnapshots
+            .Where(snapshot => snapshot.OwningUserId == userId && snapshot.Id == id)
+            .Include(snapshot => snapshot.Situation)
+            .FirstOrDefaultAsync(cancellationToken);
     }
 }

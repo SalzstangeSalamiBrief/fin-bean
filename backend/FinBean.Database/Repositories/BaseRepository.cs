@@ -18,9 +18,9 @@ public class BaseRepository<T> where T: BaseEntity
         return result;
     }
 
-    public async Task<T?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<T?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var result = await _context.Set<T>().AsNoTracking().FirstOrDefaultAsync();
+        var result = await _context.Set<T>().Where(e => e.Id == id).AsNoTracking().FirstOrDefaultAsync(cancellationToken);
         return result;
     }
 
@@ -37,6 +37,13 @@ public class BaseRepository<T> where T: BaseEntity
         _context.AddRange(list);
         await _context.SaveChangesAsync(cancellationToken);
         return list;
+    }
+
+    public async Task<T> UpdateAsync(T entity, CancellationToken cancellationToken = default)
+    {
+        var entry = _context.Update(entity);
+        await _context.SaveChangesAsync(cancellationToken);
+        return entry.Entity;
     }
 
     public async Task DeleteAsync(T entity, CancellationToken cancellationToken = default)
