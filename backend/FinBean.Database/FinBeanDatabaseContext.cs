@@ -6,19 +6,19 @@ using Microsoft.Extensions.Options;
 
 namespace FinBean.Database;
 
-public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): DbContext
+public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions) : DbContext
 {
     public DbSet<UserProfile> UserProfiles { get; set; }
-    
+
     public DbSet<AnxietySituation> AnxietySituations { get; set; }
-    
+
     public DbSet<AnxietySituationSnapshot> AnxietySituationSnapshots { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseNpgsql(databaseOptions.Value.GetConnectionString());
     }
-    
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -38,7 +38,7 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): 
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
     }
-    
+
     public override int SaveChanges()
     {
         ValidateEntities();
@@ -56,13 +56,9 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): 
     private void ValidateEntities()
     {
         foreach (var entry in ChangeTracker.Entries<BaseEntity>())
-        {
             if (entry.Entity is AnxietySituationSnapshot or AnxietySituation
                 && entry.State is EntityState.Added or EntityState.Modified)
-            {
-                Validator.ValidateObject(entry.Entity, new ValidationContext(entry.Entity), validateAllProperties: true);
-            }
-        }
+                Validator.ValidateObject(entry.Entity, new ValidationContext(entry.Entity), true);
     }
 
     private void ApplyAuditFields()
@@ -70,7 +66,6 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): 
         var now = DateTime.UtcNow;
 
         foreach (var entry in ChangeTracker.Entries<BaseEntity>())
-        {
             switch (entry.State)
             {
                 case EntityState.Added:
@@ -83,6 +78,5 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions): 
                     entry.Entity.UpdatedAt = now;
                     break;
             }
-        }
     }
 }

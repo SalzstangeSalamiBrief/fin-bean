@@ -6,7 +6,7 @@ namespace FinBean.Api.Controllers;
 
 [ApiController]
 [Route("[controller]/[action]")]
-public class HealthController: ControllerBase
+public class HealthController : ControllerBase
 {
     [AllowAnonymous]
     [HttpGet]

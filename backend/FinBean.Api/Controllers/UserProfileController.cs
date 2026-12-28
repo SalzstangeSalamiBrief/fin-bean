@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace FinBean.Api.Controllers;
+
 // TODO REMOVE
 [Authorize]
 [ApiController]

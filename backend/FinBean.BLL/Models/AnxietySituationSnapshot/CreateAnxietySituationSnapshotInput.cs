@@ -1,6 +1,10 @@
 namespace FinBean.Core.Models.AnxietySituationSnapshot;
 
-public record CreateAnxietySituationSnapshotInput(decimal Rating, DateOnly DateOfOccurence, int SituationId, Guid UserId)
+public record CreateAnxietySituationSnapshotInput(
+    decimal Rating,
+    DateOnly DateOfOccurence,
+    int SituationId,
+    Guid UserId)
 {
     public Database.Models.AnxietySituationSnapshot ToAnxietySituationSnapshot()
     {
@@ -12,4 +16,4 @@ public record CreateAnxietySituationSnapshotInput(decimal Rating, DateOnly DateO
             SituationId = SituationId
         };
     }
-};
+}

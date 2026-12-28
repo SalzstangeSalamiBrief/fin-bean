@@ -15,4 +15,4 @@ public record UpdateAnxietySituationSnapshotInput(
         input.Rating = Rating;
         return input;
     }
-};
+}

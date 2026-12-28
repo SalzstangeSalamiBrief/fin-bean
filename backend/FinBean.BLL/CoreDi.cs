@@ -5,7 +5,6 @@ namespace FinBean.Core;
 
 public static class CoreDi
 {
-
     extension(IServiceCollection services)
     {
         public IServiceCollection AddCoreServices()

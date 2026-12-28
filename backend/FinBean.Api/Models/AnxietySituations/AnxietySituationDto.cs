@@ -8,4 +8,4 @@ public record AnxietySituationDto(int Id, string Name)
     {
         return new AnxietySituationDto(input.Id, input.Name);
     }
-};
+}

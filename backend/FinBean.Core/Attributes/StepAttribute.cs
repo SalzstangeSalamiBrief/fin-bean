@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace FinBean.Core.Attributes;
 
 /// <summary>
-/// Validates that a numeric value is a multiple of the given step size.
+///     Validates that a numeric value is a multiple of the given step size.
 /// </summary>
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter)]
 public sealed class StepAttribute(double step) : ValidationAttribute
@@ -14,10 +14,7 @@ public sealed class StepAttribute(double step) : ValidationAttribute
 
     public override bool IsValid(object? value)
     {
-        if (value is null)
-        {
-            return true;
-        }
+        if (value is null) return true;
 
         var number = Convert.ToDecimal(value);
         return number % _step == 0;

@@ -22,7 +22,7 @@ public static class DatabaseDi
         public IServiceCollection AddDatabaseContext()
         {
             services.AddDbContext<FinBeanDatabaseContext>();
-            return  services;
+            return services;
         }
 
         public IServiceCollection AddDatabaseRepositories()

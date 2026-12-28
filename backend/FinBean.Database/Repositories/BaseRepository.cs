@@ -3,16 +3,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FinBean.Database.Repositories;
 
-public class BaseRepository<T> where T: BaseEntity
+public class BaseRepository<T> where T : BaseEntity
 {
     protected readonly FinBeanDatabaseContext _context;
-    
-    protected virtual IQueryable<T> Query => _context.Set<T>();
-    
+
     public BaseRepository(FinBeanDatabaseContext context)
     {
         _context = context;
     }
+
+    protected virtual IQueryable<T> Query => _context.Set<T>();
 
     public async Task<ICollection<T>> GetAllAsync(CancellationToken cancellationToken = default)
     {
@@ -33,7 +33,8 @@ public class BaseRepository<T> where T: BaseEntity
         return entry.Entity;
     }
 
-    public async Task<IReadOnlyList<T>> AddRangeAsync(IEnumerable<T> entities, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<T>> AddRangeAsync(IEnumerable<T> entities,
+        CancellationToken cancellationToken = default)
     {
         var list = entities.ToList();
         _context.AddRange(list);

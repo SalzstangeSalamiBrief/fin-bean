@@ -7,11 +7,12 @@ public record UpdateMyAnxietySituationSnapshotInput(
     int SituationId,
     Guid UserId)
 {
-    public Database.Models.AnxietySituationSnapshot MergeIntoAnxietySituationSnapshot(Database.Models.AnxietySituationSnapshot input)
+    public Database.Models.AnxietySituationSnapshot MergeIntoAnxietySituationSnapshot(
+        Database.Models.AnxietySituationSnapshot input)
     {
         input.DateOfOccurrence = DateOfOccurrence;
         input.SituationId = SituationId;
         input.Rating = Rating;
         return input;
     }
-};
+}

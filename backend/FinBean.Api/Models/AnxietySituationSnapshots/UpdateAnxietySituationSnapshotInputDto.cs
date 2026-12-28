@@ -6,7 +6,9 @@ namespace FinBean.Api.Models.AnxietySituationSnapshots;
 
 public record UpdateAnxietySituationSnapshotInputDto(
     [Range(1, int.MaxValue)] int Id,
-    [Range(typeof(decimal), "1", "10"), Step(0.5)] decimal Rating,
+    [Range(typeof(decimal), "1", "10")]
+    [Step(0.5)]
+    decimal Rating,
     [NotDefault] DateOnly DateOfOccurrence,
     [Range(1, int.MaxValue)] int SituationId)
 {
@@ -14,4 +16,4 @@ public record UpdateAnxietySituationSnapshotInputDto(
     {
         return new UpdateAnxietySituationSnapshotInput(Id, Rating, DateOfOccurrence, SituationId);
     }
-};
+}

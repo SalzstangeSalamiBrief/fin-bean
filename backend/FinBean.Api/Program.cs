@@ -1,8 +1,8 @@
 using FinBean.Authentication;
 using FinBean.Core;
 using FinBean.Database;
+using FinBean.Exceptions.Middlewares;
 using Scalar.AspNetCore;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDatabaseOptions().AddDatabaseContext().AddDatabaseRepositories();
 builder.Services.AddCoreServices();
 builder.Services.AddKeycloakOptions().AddKeycloakAuthentication().AddCurrentUserService();
-builder.Services.AddProblemDetails().AddExceptionHandler<FinBean.Exceptions.Middlewares.ExceptionHandlerMiddleware>();
+builder.Services.AddProblemDetails().AddExceptionHandler<ExceptionHandlerMiddleware>();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

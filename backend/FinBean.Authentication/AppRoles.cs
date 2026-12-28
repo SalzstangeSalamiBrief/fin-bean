@@ -1,8 +1,8 @@
 namespace FinBean.Authentication;
 
 /// <summary>
-/// Application roles as issued by Keycloak (realm roles). An account has at least one of them and may have both.
-/// Use with <c>[Authorize(Roles = AppRoles.Admin)]</c>; multiple roles (any of) via <see cref="Any"/>.
+///     Application roles as issued by Keycloak (realm roles). An account has at least one of them and may have both.
+///     Use with <c>[Authorize(Roles = AppRoles.Admin)]</c>; multiple roles (any of) via <see cref="Any" />.
 /// </summary>
 public static class AppRoles
 {

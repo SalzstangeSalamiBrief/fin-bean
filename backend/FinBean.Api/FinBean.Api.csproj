@@ -7,19 +7,19 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
             <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
-        <PackageReference Include="Scalar.AspNetCore" Version="2.16.17" />
+        <PackageReference Include="Microsoft.OpenApi" Version="2.7.5"/>
+        <PackageReference Include="Scalar.AspNetCore" Version="2.16.17"/>
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\FinBean.Authentication\FinBean.Authentication.csproj" />
-        <ProjectReference Include="..\FinBean.BLL\FinBean.BLL.csproj" />
-        <ProjectReference Include="..\FinBean.Database\FinBean.Database.csproj" />
-        <ProjectReference Include="..\FinBean.Exceptions\FinBean.Exceptions.csproj" />
+        <ProjectReference Include="..\FinBean.Authentication\FinBean.Authentication.csproj"/>
+        <ProjectReference Include="..\FinBean.BLL\FinBean.BLL.csproj"/>
+        <ProjectReference Include="..\FinBean.Database\FinBean.Database.csproj"/>
+        <ProjectReference Include="..\FinBean.Exceptions\FinBean.Exceptions.csproj"/>
     </ItemGroup>
 </Project>
