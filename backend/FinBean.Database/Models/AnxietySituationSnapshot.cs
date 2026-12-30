@@ -16,7 +16,7 @@ public sealed class AnxietySituationSnapshot : BaseEntity, IValidatableObject
     public decimal Rating { get; set; }
 
     [Required]
-    public DateOnly DateOfOccurrence { get; set; }
+    public DateTime DateOfOccurrence { get; set; }
 
     [Required]
     [Range(1, int.MaxValue)]

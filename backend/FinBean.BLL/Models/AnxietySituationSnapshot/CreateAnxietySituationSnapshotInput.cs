@@ -2,7 +2,7 @@ namespace FinBean.Core.Models.AnxietySituationSnapshot;
 
 public record CreateAnxietySituationSnapshotInput(
     decimal Rating,
-    DateOnly DateOfOccurence,
+    DateTime DateOfOccurence,
     int SituationId,
     Guid UserId)
 {

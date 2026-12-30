@@ -5,7 +5,7 @@ namespace FinBean.Core.Models.AnxietySituationSnapshot;
 public record UpdateAnxietySituationSnapshotInput(
     int Id,
     decimal Rating,
-    DateOnly DateOfOccurrence,
+    DateTime DateOfOccurrence,
     int SituationId)
 {
     public AnxietySituationSnapshotEntity MergeIntoAnxietySituationSnapshot(AnxietySituationSnapshotEntity input)

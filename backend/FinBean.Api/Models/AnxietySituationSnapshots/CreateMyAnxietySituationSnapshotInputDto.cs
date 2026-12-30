@@ -7,11 +7,12 @@ namespace FinBean.Api.Models.AnxietySituationSnapshots;
 // TODOs
 // - Input Validation (e. g. Range, Required)
 // - Put vs patch => Only want some fields to overwrite
+// - Migration
 public record CreateMyAnxietySituationSnapshotInputDto(
     [Range(typeof(decimal), "1", "10")]
     [Step(0.5)]
     decimal Rating,
-    [NotDefault] DateOnly DateOfOccurence,
+    [NotDefault] DateTime DateOfOccurence,
     [Range(1, int.MaxValue)] int SituationId)
 {
     public CreateAnxietySituationSnapshotInput ToCreateAnxietySituationSnapshotInput(Guid userId)

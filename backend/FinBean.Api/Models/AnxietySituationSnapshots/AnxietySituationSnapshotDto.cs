@@ -6,7 +6,7 @@ namespace FinBean.Api.Models.AnxietySituationSnapshots;
 public record AnxietySituationSnapshotDto(
     int Id,
     decimal Rating,
-    DateOnly DateOfOccurrence,
+    DateTime DateOfOccurrence,
     AnxietySituationDto AnxietySituationDto)
 {
     public static AnxietySituationSnapshotDto FromAnxietySituation(AnxietySituationSnapshot input)

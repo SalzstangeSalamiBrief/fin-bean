@@ -9,7 +9,7 @@ public record UpdateMyAnxietySituationSnapshotInputDto(
     [Range(typeof(decimal), "1", "10")]
     [Step(0.5)]
     decimal Rating,
-    [NotDefault] DateOnly DateOfOccurrence,
+    [NotDefault] DateTime DateOfOccurrence,
     [Range(1, int.MaxValue)] int SituationId)
 {
     public UpdateMyAnxietySituationSnapshotInput ToUpdateMyAnxietySituationSnapshotInput(Guid userId)
