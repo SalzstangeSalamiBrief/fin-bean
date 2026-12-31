@@ -12,48 +12,16 @@ import type {
   ProblemDetails
 } from '../problemDetails.ts';
 
-import { customFetch } from '../../custom-fetch.ts';
 
-export type getAnxietySituationGetAnxietySituationsResponse200TextPlain = {
-  data: AnxietySituationDto[]
-  status: 200
-}
+export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
+export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
+export type HTTPStatusCode3xx = 300 | 301 | 302 | 303 | 304 | 305 | 307 | 308;
+export type HTTPStatusCode4xx = 400 | 401 | 402 | 403 | 404 | 405 | 406 | 407 | 408 | 409 | 410 | 411 | 412 | 413 | 414 | 415 | 416 | 417 | 418 | 419 | 420 | 421 | 422 | 423 | 424 | 426 | 428 | 429 | 431 | 451;
+export type HTTPStatusCode5xx = 500 | 501 | 502 | 503 | 504 | 505 | 507 | 511;
+export type HTTPStatusCodes = HTTPStatusCode1xx | HTTPStatusCode2xx | HTTPStatusCode3xx | HTTPStatusCode4xx | HTTPStatusCode5xx;
 
-export type getAnxietySituationGetAnxietySituationsResponse200ApplicationJson = {
-  data: AnxietySituationDto[]
-  status: 200
-}
-
-export type getAnxietySituationGetAnxietySituationsResponse200TextJson = {
-  data: AnxietySituationDto[]
-  status: 200
-}
-
-export type getAnxietySituationGetAnxietySituationsResponse403TextPlain = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationGetAnxietySituationsResponse403ApplicationJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationGetAnxietySituationsResponse403TextJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationGetAnxietySituationsResponseSuccess = (getAnxietySituationGetAnxietySituationsResponse200TextPlain | getAnxietySituationGetAnxietySituationsResponse200ApplicationJson | getAnxietySituationGetAnxietySituationsResponse200TextJson) & {
-  headers: Headers;
-};
-export type getAnxietySituationGetAnxietySituationsResponseError = (getAnxietySituationGetAnxietySituationsResponse403TextPlain | getAnxietySituationGetAnxietySituationsResponse403ApplicationJson | getAnxietySituationGetAnxietySituationsResponse403TextJson) & {
-  headers: Headers;
-};
-
-export type getAnxietySituationGetAnxietySituationsResponse = (getAnxietySituationGetAnxietySituationsResponseSuccess | getAnxietySituationGetAnxietySituationsResponseError)
-
-export const getGetAnxietySituationGetAnxietySituationsUrl = () => {
+export const getCreateAnxietySituationApi = (fetchFn: typeof globalThis.fetch = fetch) => {
+const getGetAnxietySituationsUrl = () => {
 
 
 
@@ -61,15 +29,65 @@ export const getGetAnxietySituationGetAnxietySituationsUrl = () => {
   return `/api/proxy/AnxietySituation/GetAnxietySituations`
 }
 
-export const getAnxietySituationGetAnxietySituations = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationGetAnxietySituationsResponse> => {
+const getAnxietySituations = async ( options?: RequestInit): Promise<getAnxietySituationsResponse> => {
 
-  return customFetch<getAnxietySituationGetAnxietySituationsResponse>(getGetAnxietySituationGetAnxietySituationsUrl(),
+  const res = await fetchFn(getGetAnxietySituationsUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getAnxietySituationsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as getAnxietySituationsResponse
+}
+
+
+return { getAnxietySituations, getGetAnxietySituationsUrl };
+};
+
+export type getAnxietySituationsResponse200TextPlain = {
+  data: AnxietySituationDto[]
+  status: 200
+}
+
+export type getAnxietySituationsResponse200ApplicationJson = {
+  data: AnxietySituationDto[]
+  status: 200
+}
+
+export type getAnxietySituationsResponse200TextJson = {
+  data: AnxietySituationDto[]
+  status: 200
+}
+
+export type getAnxietySituationsResponse403TextPlain = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationsResponse403ApplicationJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationsResponse403TextJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationsResponseSuccess = (getAnxietySituationsResponse200TextPlain | getAnxietySituationsResponse200ApplicationJson | getAnxietySituationsResponse200TextJson) & {
+  headers: Headers;
+};
+export type getAnxietySituationsResponseError = (getAnxietySituationsResponse403TextPlain | getAnxietySituationsResponse403ApplicationJson | getAnxietySituationsResponse403TextJson) & {
+  headers: Headers;
+};
+
+export type getAnxietySituationsResponse = (getAnxietySituationsResponseSuccess | getAnxietySituationsResponseError)
 
 

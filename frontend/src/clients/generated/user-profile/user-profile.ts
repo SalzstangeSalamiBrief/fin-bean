@@ -8,31 +8,16 @@ import type {
   UserProfile
 } from '../userProfile.ts';
 
-import { customFetch } from '../../custom-fetch.ts';
 
-export type getUserProfileGetUserProfilesResponse200TextPlain = {
-  data: UserProfile[]
-  status: 200
-}
+export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
+export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
+export type HTTPStatusCode3xx = 300 | 301 | 302 | 303 | 304 | 305 | 307 | 308;
+export type HTTPStatusCode4xx = 400 | 401 | 402 | 403 | 404 | 405 | 406 | 407 | 408 | 409 | 410 | 411 | 412 | 413 | 414 | 415 | 416 | 417 | 418 | 419 | 420 | 421 | 422 | 423 | 424 | 426 | 428 | 429 | 431 | 451;
+export type HTTPStatusCode5xx = 500 | 501 | 502 | 503 | 504 | 505 | 507 | 511;
+export type HTTPStatusCodes = HTTPStatusCode1xx | HTTPStatusCode2xx | HTTPStatusCode3xx | HTTPStatusCode4xx | HTTPStatusCode5xx;
 
-export type getUserProfileGetUserProfilesResponse200ApplicationJson = {
-  data: UserProfile[]
-  status: 200
-}
-
-export type getUserProfileGetUserProfilesResponse200TextJson = {
-  data: UserProfile[]
-  status: 200
-}
-
-export type getUserProfileGetUserProfilesResponseSuccess = (getUserProfileGetUserProfilesResponse200TextPlain | getUserProfileGetUserProfilesResponse200ApplicationJson | getUserProfileGetUserProfilesResponse200TextJson) & {
-  headers: Headers;
-};
-;
-
-export type getUserProfileGetUserProfilesResponse = (getUserProfileGetUserProfilesResponseSuccess)
-
-export const getGetUserProfileGetUserProfilesUrl = () => {
+export const getCreateUserProfileApi = (fetchFn: typeof globalThis.fetch = fetch) => {
+const getGetUserProfilesUrl = () => {
 
 
 
@@ -40,15 +25,48 @@ export const getGetUserProfileGetUserProfilesUrl = () => {
   return `/api/proxy/UserProfile/GetUserProfiles`
 }
 
-export const getUserProfileGetUserProfiles = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUserProfileGetUserProfilesResponse> => {
+const getUserProfiles = async ( options?: RequestInit): Promise<getUserProfilesResponse> => {
 
-  return customFetch<getUserProfileGetUserProfilesResponse>(getGetUserProfileGetUserProfilesUrl(),
+  const res = await fetchFn(getGetUserProfilesUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getUserProfilesResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as getUserProfilesResponse
+}
+
+
+return { getUserProfiles, getGetUserProfilesUrl };
+};
+
+export type getUserProfilesResponse200TextPlain = {
+  data: UserProfile[]
+  status: 200
+}
+
+export type getUserProfilesResponse200ApplicationJson = {
+  data: UserProfile[]
+  status: 200
+}
+
+export type getUserProfilesResponse200TextJson = {
+  data: UserProfile[]
+  status: 200
+}
+
+export type getUserProfilesResponseSuccess = (getUserProfilesResponse200TextPlain | getUserProfilesResponse200ApplicationJson | getUserProfilesResponse200TextJson) & {
+  headers: Headers;
+};
+;
+
+export type getUserProfilesResponse = (getUserProfilesResponseSuccess)
 
 

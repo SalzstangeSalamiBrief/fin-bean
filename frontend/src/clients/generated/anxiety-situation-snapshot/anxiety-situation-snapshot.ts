@@ -24,7 +24,13 @@ import type {
   UpdateMyAnxietySituationSnapshotInputDto
 } from '../updateMyAnxietySituationSnapshotInputDto.ts';
 
-import { customFetch } from '../../custom-fetch.ts';
+
+export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
+export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
+export type HTTPStatusCode3xx = 300 | 301 | 302 | 303 | 304 | 305 | 307 | 308;
+export type HTTPStatusCode4xx = 400 | 401 | 402 | 403 | 404 | 405 | 406 | 407 | 408 | 409 | 410 | 411 | 412 | 413 | 414 | 415 | 416 | 417 | 418 | 419 | 420 | 421 | 422 | 423 | 424 | 426 | 428 | 429 | 431 | 451;
+export type HTTPStatusCode5xx = 500 | 501 | 502 | 503 | 504 | 505 | 507 | 511;
+export type HTTPStatusCodes = HTTPStatusCode1xx | HTTPStatusCode2xx | HTTPStatusCode3xx | HTTPStatusCode4xx | HTTPStatusCode5xx;
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]) => {
   const seen = new Set<string>();
@@ -46,46 +52,8 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse200TextPlain = {
-  data: AnxietySituationSnapshotDto[]
-  status: 200
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse200ApplicationJson = {
-  data: AnxietySituationSnapshotDto[]
-  status: 200
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse200TextJson = {
-  data: AnxietySituationSnapshotDto[]
-  status: 200
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse403TextPlain = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse403ApplicationJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse403TextJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponseSuccess = (getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse200TextPlain | getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse200ApplicationJson | getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse200TextJson) & {
-  headers: Headers;
-};
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponseError = (getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse403TextPlain | getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse403ApplicationJson | getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse403TextJson) & {
-  headers: Headers;
-};
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse = (getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponseSuccess | getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponseError)
-
-export const getGetAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminUrl = () => {
+export const getCreateAnxietySituationSnapshotApi = (fetchFn: typeof globalThis.fetch = fetch) => {
+const getGetAnxietySituationSnapshotsAdminUrl = () => {
 
 
 
@@ -93,41 +61,26 @@ export const getGetAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminUrl 
   return `/api/proxy/AnxietySituationSnapshot/GetAnxietySituationSnapshots/admin`
 }
 
-export const getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdmin = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse> => {
+const getAnxietySituationSnapshotsAdmin = async ( options?: RequestInit): Promise<getAnxietySituationSnapshotsAdminResponse> => {
 
-  return customFetch<getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse>(getGetAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminUrl(),
+  const res = await fetchFn(getGetAnxietySituationSnapshotsAdminUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse200TextPlain = {
-  data: AnxietySituationSnapshotDto[]
-  status: 200
+  const data: getAnxietySituationSnapshotsAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as getAnxietySituationSnapshotsAdminResponse
 }
 
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse200ApplicationJson = {
-  data: AnxietySituationSnapshotDto[]
-  status: 200
-}
 
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse200TextJson = {
-  data: AnxietySituationSnapshotDto[]
-  status: 200
-}
-
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponseSuccess = (getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse200TextPlain | getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse200ApplicationJson | getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse200TextJson) & {
-  headers: Headers;
-};
-;
-
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse = (getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponseSuccess)
-
-export const getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotsUrl = () => {
+const getGetMyAnxietySituationSnapshotsUrl = () => {
 
 
 
@@ -135,73 +88,26 @@ export const getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotsUrl = (
   return `/api/proxy/AnxietySituationSnapshot/GetMyAnxietySituationSnapshots`
 }
 
-export const getAnxietySituationSnapshotGetMyAnxietySituationSnapshots = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse> => {
+const getMyAnxietySituationSnapshots = async ( options?: RequestInit): Promise<getMyAnxietySituationSnapshotsResponse> => {
 
-  return customFetch<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse>(getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotsUrl(),
+  const res = await fetchFn(getGetMyAnxietySituationSnapshotsUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse200TextPlain = {
-  data: AnxietySituationSnapshotDto
-  status: 200
+  const data: getMyAnxietySituationSnapshotsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as getMyAnxietySituationSnapshotsResponse
 }
 
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse200ApplicationJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
 
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse200TextJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse400TextPlain = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse400ApplicationJson = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse400TextJson = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse403TextPlain = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse403ApplicationJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse403TextJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponseSuccess = (getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse200TextPlain | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse200ApplicationJson | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse200TextJson) & {
-  headers: Headers;
-};
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponseError = (getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse400TextPlain | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse400ApplicationJson | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse400TextJson | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse403TextPlain | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse403ApplicationJson | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse403TextJson) & {
-  headers: Headers;
-};
-
-export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse = (getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponseSuccess | getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponseError)
-
-export const getGetAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdUrl = (id: number,) => {
+const getGetAnxietySituationSnapshotByIdAdminUrl = (id: number,) => {
 
 
 
@@ -209,58 +115,26 @@ export const getGetAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminI
   return `/api/proxy/AnxietySituationSnapshot/GetAnxietySituationSnapshotById/admin/${id}`
 }
 
-export const getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse> => {
+const getAnxietySituationSnapshotByIdAdmin = async (id: number, options?: RequestInit): Promise<getAnxietySituationSnapshotByIdAdminResponse> => {
 
-  return customFetch<getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse>(getGetAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdUrl(id),
+  const res = await fetchFn(getGetAnxietySituationSnapshotByIdAdminUrl(id),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse200TextPlain = {
-  data: AnxietySituationSnapshotDto
-  status: 200
+  const data: getAnxietySituationSnapshotByIdAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as getAnxietySituationSnapshotByIdAdminResponse
 }
 
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse200ApplicationJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
 
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse200TextJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
-
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse400TextPlain = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse400ApplicationJson = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse400TextJson = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponseSuccess = (getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse200TextPlain | getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse200ApplicationJson | getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse200TextJson) & {
-  headers: Headers;
-};
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponseError = (getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse400TextPlain | getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse400ApplicationJson | getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse400TextJson) & {
-  headers: Headers;
-};
-
-export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse = (getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponseSuccess | getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponseError)
-
-export const getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdUrl = (id: number,) => {
+const getGetMyAnxietySituationSnapshotByIdUrl = (id: number,) => {
 
 
 
@@ -268,58 +142,26 @@ export const getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdUr
   return `/api/proxy/AnxietySituationSnapshot/GetMyAnxietySituationSnapshotById/${id}`
 }
 
-export const getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse> => {
+const getMyAnxietySituationSnapshotById = async (id: number, options?: RequestInit): Promise<getMyAnxietySituationSnapshotByIdResponse> => {
 
-  return customFetch<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse>(getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdUrl(id),
+  const res = await fetchFn(getGetMyAnxietySituationSnapshotByIdUrl(id),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse201TextPlain = {
-  data: AnxietySituationSnapshotDto
-  status: 201
+  const data: getMyAnxietySituationSnapshotByIdResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as getMyAnxietySituationSnapshotByIdResponse
 }
 
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse201ApplicationJson = {
-  data: AnxietySituationSnapshotDto
-  status: 201
-}
 
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse201TextJson = {
-  data: AnxietySituationSnapshotDto
-  status: 201
-}
-
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse400TextPlain = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse400ApplicationJson = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse400TextJson = {
-  data: ProblemDetails
-  status: 400
-}
-
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponseSuccess = (postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse201TextPlain | postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse201ApplicationJson | postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse201TextJson) & {
-  headers: Headers;
-};
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponseError = (postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse400TextPlain | postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse400ApplicationJson | postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse400TextJson) & {
-  headers: Headers;
-};
-
-export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse = (postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponseSuccess | postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponseError)
-
-export const getPostAnxietySituationSnapshotCreateMyAnxietySituationSnapshotUrl = () => {
+const getCreateMyAnxietySituationSnapshotUrl = () => {
 
 
 
@@ -327,58 +169,26 @@ export const getPostAnxietySituationSnapshotCreateMyAnxietySituationSnapshotUrl 
   return `/api/proxy/AnxietySituationSnapshot/CreateMyAnxietySituationSnapshot`
 }
 
-export const postAnxietySituationSnapshotCreateMyAnxietySituationSnapshot = async (createMyAnxietySituationSnapshotInputDto: CreateMyAnxietySituationSnapshotInputDto, options?: Parameters<typeof customFetch>[1]): Promise<postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse> => {
+const createMyAnxietySituationSnapshot = async (createMyAnxietySituationSnapshotInputDto: CreateMyAnxietySituationSnapshotInputDto, options?: RequestInit): Promise<createMyAnxietySituationSnapshotResponse> => {
 
-  return customFetch<postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse>(getPostAnxietySituationSnapshotCreateMyAnxietySituationSnapshotUrl(),
+  const res = await fetchFn(getCreateMyAnxietySituationSnapshotUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(createMyAnxietySituationSnapshotInputDto)
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse200TextPlain = {
-  data: AnxietySituationSnapshotDto
-  status: 200
+  const data: createMyAnxietySituationSnapshotResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as createMyAnxietySituationSnapshotResponse
 }
 
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse200ApplicationJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
 
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse200TextJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
-
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse404TextPlain = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse404ApplicationJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse404TextJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponseSuccess = (patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse200TextPlain | patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse200ApplicationJson | patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse200TextJson) & {
-  headers: Headers;
-};
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponseError = (patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse404TextPlain | patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse404ApplicationJson | patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse404TextJson) & {
-  headers: Headers;
-};
-
-export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse = (patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponseSuccess | patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponseError)
-
-export const getPatchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotUrl = () => {
+const getUpdateMyAnxietySituationSnapshotUrl = () => {
 
 
 
@@ -386,73 +196,26 @@ export const getPatchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotUrl
   return `/api/proxy/AnxietySituationSnapshot/UpdateMyAnxietySituationSnapshot`
 }
 
-export const patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshot = async (updateMyAnxietySituationSnapshotInputDto: UpdateMyAnxietySituationSnapshotInputDto, options?: Parameters<typeof customFetch>[1]): Promise<patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse> => {
+const updateMyAnxietySituationSnapshot = async (updateMyAnxietySituationSnapshotInputDto: UpdateMyAnxietySituationSnapshotInputDto, options?: RequestInit): Promise<updateMyAnxietySituationSnapshotResponse> => {
 
-  return customFetch<patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse>(getPatchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotUrl(),
+  const res = await fetchFn(getUpdateMyAnxietySituationSnapshotUrl(),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(updateMyAnxietySituationSnapshotInputDto)
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse200TextPlain = {
-  data: AnxietySituationSnapshotDto
-  status: 200
+  const data: updateMyAnxietySituationSnapshotResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as updateMyAnxietySituationSnapshotResponse
 }
 
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse200ApplicationJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
 
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse200TextJson = {
-  data: AnxietySituationSnapshotDto
-  status: 200
-}
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse403TextPlain = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse403ApplicationJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse403TextJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse404TextPlain = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse404ApplicationJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse404TextJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponseSuccess = (patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse200TextPlain | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse200ApplicationJson | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse200TextJson) & {
-  headers: Headers;
-};
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponseError = (patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse403TextPlain | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse403ApplicationJson | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse403TextJson | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse404TextPlain | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse404ApplicationJson | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse404TextJson) & {
-  headers: Headers;
-};
-
-export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse = (patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponseSuccess | patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponseError)
-
-export const getPatchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminUrl = () => {
+const getUpdateAnxietySituationSnapshotAdminUrl = () => {
 
 
 
@@ -460,63 +223,26 @@ export const getPatchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdmin
   return `/api/proxy/AnxietySituationSnapshot/UpdateAnxietySituationSnapshot/admin`
 }
 
-export const patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdmin = async (updateAnxietySituationSnapshotInputDto: UpdateAnxietySituationSnapshotInputDto, options?: Parameters<typeof customFetch>[1]): Promise<patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse> => {
+const updateAnxietySituationSnapshotAdmin = async (updateAnxietySituationSnapshotInputDto: UpdateAnxietySituationSnapshotInputDto, options?: RequestInit): Promise<updateAnxietySituationSnapshotAdminResponse> => {
 
-  return customFetch<patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse>(getPatchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminUrl(),
+  const res = await fetchFn(getUpdateAnxietySituationSnapshotAdminUrl(),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(updateAnxietySituationSnapshotInputDto)
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse204 = {
-  data: void
-  status: 204
+  const data: updateAnxietySituationSnapshotAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  return { data, status: res.status, headers: res.headers } as updateAnxietySituationSnapshotAdminResponse
 }
 
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse403TextPlain = {
-  data: ProblemDetails
-  status: 403
-}
 
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse403ApplicationJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse403TextJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse404TextPlain = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse404ApplicationJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse404TextJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponseSuccess = (deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse204) & {
-  headers: Headers;
-};
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponseError = (deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse403TextPlain | deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse403ApplicationJson | deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse403TextJson | deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse404TextPlain | deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse404ApplicationJson | deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse404TextJson) & {
-  headers: Headers;
-};
-
-export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse = (deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponseSuccess | deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponseError)
-
-export const getDeleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdUrl = (id: number,) => {
+const getDeleteAnxietySituationSnapshotAdminUrl = (id: number,) => {
 
 
 
@@ -524,48 +250,26 @@ export const getDeleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdmi
   return `/api/proxy/AnxietySituationSnapshot/DeleteAnxietySituationSnapshot/admin/${id}`
 }
 
-export const deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse> => {
+const deleteAnxietySituationSnapshotAdmin = async (id: number, options?: RequestInit): Promise<deleteAnxietySituationSnapshotAdminResponse> => {
 
-  return customFetch<deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse>(getDeleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdUrl(id),
+  const res = await fetchFn(getDeleteAnxietySituationSnapshotAdminUrl(id),
   {
     ...options,
     method: 'DELETE'
 
 
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse204 = {
-  data: void
-  status: 204
+  const data: deleteAnxietySituationSnapshotAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
+  return { data, status: res.status, headers: res.headers } as deleteAnxietySituationSnapshotAdminResponse
 }
 
-export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse404TextPlain = {
-  data: ProblemDetails
-  status: 404
-}
 
-export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse404ApplicationJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse404TextJson = {
-  data: ProblemDetails
-  status: 404
-}
-
-export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponseSuccess = (deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse204) & {
-  headers: Headers;
-};
-export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponseError = (deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse404TextPlain | deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse404ApplicationJson | deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse404TextJson) & {
-  headers: Headers;
-};
-
-export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse = (deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponseSuccess | deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponseError)
-
-export const getDeleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdUrl = (id: number,) => {
+const getDeleteMyAnxietySituationSnapshotUrl = (id: number,) => {
 
 
 
@@ -573,15 +277,393 @@ export const getDeleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotId
   return `/api/proxy/AnxietySituationSnapshot/DeleteMyAnxietySituationSnapshot/${id}`
 }
 
-export const deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse> => {
+const deleteMyAnxietySituationSnapshot = async (id: number, options?: RequestInit): Promise<deleteMyAnxietySituationSnapshotResponse> => {
 
-  return customFetch<deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse>(getDeleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdUrl(id),
+  const res = await fetchFn(getDeleteMyAnxietySituationSnapshotUrl(id),
   {
     ...options,
     method: 'DELETE'
 
 
   }
-);}
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteMyAnxietySituationSnapshotResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
+  return { data, status: res.status, headers: res.headers } as deleteMyAnxietySituationSnapshotResponse
+}
+
+
+return { getAnxietySituationSnapshotsAdmin, getGetAnxietySituationSnapshotsAdminUrl, getMyAnxietySituationSnapshots, getGetMyAnxietySituationSnapshotsUrl, getAnxietySituationSnapshotByIdAdmin, getGetAnxietySituationSnapshotByIdAdminUrl, getMyAnxietySituationSnapshotById, getGetMyAnxietySituationSnapshotByIdUrl, createMyAnxietySituationSnapshot, getCreateMyAnxietySituationSnapshotUrl, updateMyAnxietySituationSnapshot, getUpdateMyAnxietySituationSnapshotUrl, updateAnxietySituationSnapshotAdmin, getUpdateAnxietySituationSnapshotAdminUrl, deleteAnxietySituationSnapshotAdmin, getDeleteAnxietySituationSnapshotAdminUrl, deleteMyAnxietySituationSnapshot, getDeleteMyAnxietySituationSnapshotUrl };
+};
+
+export type getAnxietySituationSnapshotsAdminResponse200TextPlain = {
+  data: AnxietySituationSnapshotDto[]
+  status: 200
+}
+
+export type getAnxietySituationSnapshotsAdminResponse200ApplicationJson = {
+  data: AnxietySituationSnapshotDto[]
+  status: 200
+}
+
+export type getAnxietySituationSnapshotsAdminResponse200TextJson = {
+  data: AnxietySituationSnapshotDto[]
+  status: 200
+}
+
+export type getAnxietySituationSnapshotsAdminResponse403TextPlain = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationSnapshotsAdminResponse403ApplicationJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationSnapshotsAdminResponse403TextJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationSnapshotsAdminResponseSuccess = (getAnxietySituationSnapshotsAdminResponse200TextPlain | getAnxietySituationSnapshotsAdminResponse200ApplicationJson | getAnxietySituationSnapshotsAdminResponse200TextJson) & {
+  headers: Headers;
+};
+export type getAnxietySituationSnapshotsAdminResponseError = (getAnxietySituationSnapshotsAdminResponse403TextPlain | getAnxietySituationSnapshotsAdminResponse403ApplicationJson | getAnxietySituationSnapshotsAdminResponse403TextJson) & {
+  headers: Headers;
+};
+
+export type getAnxietySituationSnapshotsAdminResponse = (getAnxietySituationSnapshotsAdminResponseSuccess | getAnxietySituationSnapshotsAdminResponseError)
+
+
+export type getMyAnxietySituationSnapshotsResponse200TextPlain = {
+  data: AnxietySituationSnapshotDto[]
+  status: 200
+}
+
+export type getMyAnxietySituationSnapshotsResponse200ApplicationJson = {
+  data: AnxietySituationSnapshotDto[]
+  status: 200
+}
+
+export type getMyAnxietySituationSnapshotsResponse200TextJson = {
+  data: AnxietySituationSnapshotDto[]
+  status: 200
+}
+
+export type getMyAnxietySituationSnapshotsResponseSuccess = (getMyAnxietySituationSnapshotsResponse200TextPlain | getMyAnxietySituationSnapshotsResponse200ApplicationJson | getMyAnxietySituationSnapshotsResponse200TextJson) & {
+  headers: Headers;
+};
+;
+
+export type getMyAnxietySituationSnapshotsResponse = (getMyAnxietySituationSnapshotsResponseSuccess)
+
+
+export type getAnxietySituationSnapshotByIdAdminResponse200TextPlain = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse200ApplicationJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse200TextJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse400TextPlain = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse400ApplicationJson = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse400TextJson = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse403TextPlain = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse403ApplicationJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponse403TextJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type getAnxietySituationSnapshotByIdAdminResponseSuccess = (getAnxietySituationSnapshotByIdAdminResponse200TextPlain | getAnxietySituationSnapshotByIdAdminResponse200ApplicationJson | getAnxietySituationSnapshotByIdAdminResponse200TextJson) & {
+  headers: Headers;
+};
+export type getAnxietySituationSnapshotByIdAdminResponseError = (getAnxietySituationSnapshotByIdAdminResponse400TextPlain | getAnxietySituationSnapshotByIdAdminResponse400ApplicationJson | getAnxietySituationSnapshotByIdAdminResponse400TextJson | getAnxietySituationSnapshotByIdAdminResponse403TextPlain | getAnxietySituationSnapshotByIdAdminResponse403ApplicationJson | getAnxietySituationSnapshotByIdAdminResponse403TextJson) & {
+  headers: Headers;
+};
+
+export type getAnxietySituationSnapshotByIdAdminResponse = (getAnxietySituationSnapshotByIdAdminResponseSuccess | getAnxietySituationSnapshotByIdAdminResponseError)
+
+
+export type getMyAnxietySituationSnapshotByIdResponse200TextPlain = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type getMyAnxietySituationSnapshotByIdResponse200ApplicationJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type getMyAnxietySituationSnapshotByIdResponse200TextJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type getMyAnxietySituationSnapshotByIdResponse400TextPlain = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type getMyAnxietySituationSnapshotByIdResponse400ApplicationJson = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type getMyAnxietySituationSnapshotByIdResponse400TextJson = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type getMyAnxietySituationSnapshotByIdResponseSuccess = (getMyAnxietySituationSnapshotByIdResponse200TextPlain | getMyAnxietySituationSnapshotByIdResponse200ApplicationJson | getMyAnxietySituationSnapshotByIdResponse200TextJson) & {
+  headers: Headers;
+};
+export type getMyAnxietySituationSnapshotByIdResponseError = (getMyAnxietySituationSnapshotByIdResponse400TextPlain | getMyAnxietySituationSnapshotByIdResponse400ApplicationJson | getMyAnxietySituationSnapshotByIdResponse400TextJson) & {
+  headers: Headers;
+};
+
+export type getMyAnxietySituationSnapshotByIdResponse = (getMyAnxietySituationSnapshotByIdResponseSuccess | getMyAnxietySituationSnapshotByIdResponseError)
+
+
+export type createMyAnxietySituationSnapshotResponse201TextPlain = {
+  data: AnxietySituationSnapshotDto
+  status: 201
+}
+
+export type createMyAnxietySituationSnapshotResponse201ApplicationJson = {
+  data: AnxietySituationSnapshotDto
+  status: 201
+}
+
+export type createMyAnxietySituationSnapshotResponse201TextJson = {
+  data: AnxietySituationSnapshotDto
+  status: 201
+}
+
+export type createMyAnxietySituationSnapshotResponse400TextPlain = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type createMyAnxietySituationSnapshotResponse400ApplicationJson = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type createMyAnxietySituationSnapshotResponse400TextJson = {
+  data: ProblemDetails
+  status: 400
+}
+
+export type createMyAnxietySituationSnapshotResponseSuccess = (createMyAnxietySituationSnapshotResponse201TextPlain | createMyAnxietySituationSnapshotResponse201ApplicationJson | createMyAnxietySituationSnapshotResponse201TextJson) & {
+  headers: Headers;
+};
+export type createMyAnxietySituationSnapshotResponseError = (createMyAnxietySituationSnapshotResponse400TextPlain | createMyAnxietySituationSnapshotResponse400ApplicationJson | createMyAnxietySituationSnapshotResponse400TextJson) & {
+  headers: Headers;
+};
+
+export type createMyAnxietySituationSnapshotResponse = (createMyAnxietySituationSnapshotResponseSuccess | createMyAnxietySituationSnapshotResponseError)
+
+
+export type updateMyAnxietySituationSnapshotResponse200TextPlain = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type updateMyAnxietySituationSnapshotResponse200ApplicationJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type updateMyAnxietySituationSnapshotResponse200TextJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type updateMyAnxietySituationSnapshotResponse404TextPlain = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type updateMyAnxietySituationSnapshotResponse404ApplicationJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type updateMyAnxietySituationSnapshotResponse404TextJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type updateMyAnxietySituationSnapshotResponseSuccess = (updateMyAnxietySituationSnapshotResponse200TextPlain | updateMyAnxietySituationSnapshotResponse200ApplicationJson | updateMyAnxietySituationSnapshotResponse200TextJson) & {
+  headers: Headers;
+};
+export type updateMyAnxietySituationSnapshotResponseError = (updateMyAnxietySituationSnapshotResponse404TextPlain | updateMyAnxietySituationSnapshotResponse404ApplicationJson | updateMyAnxietySituationSnapshotResponse404TextJson) & {
+  headers: Headers;
+};
+
+export type updateMyAnxietySituationSnapshotResponse = (updateMyAnxietySituationSnapshotResponseSuccess | updateMyAnxietySituationSnapshotResponseError)
+
+
+export type updateAnxietySituationSnapshotAdminResponse200TextPlain = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type updateAnxietySituationSnapshotAdminResponse200ApplicationJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type updateAnxietySituationSnapshotAdminResponse200TextJson = {
+  data: AnxietySituationSnapshotDto
+  status: 200
+}
+
+export type updateAnxietySituationSnapshotAdminResponse403TextPlain = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type updateAnxietySituationSnapshotAdminResponse403ApplicationJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type updateAnxietySituationSnapshotAdminResponse403TextJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type updateAnxietySituationSnapshotAdminResponse404TextPlain = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type updateAnxietySituationSnapshotAdminResponse404ApplicationJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type updateAnxietySituationSnapshotAdminResponse404TextJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type updateAnxietySituationSnapshotAdminResponseSuccess = (updateAnxietySituationSnapshotAdminResponse200TextPlain | updateAnxietySituationSnapshotAdminResponse200ApplicationJson | updateAnxietySituationSnapshotAdminResponse200TextJson) & {
+  headers: Headers;
+};
+export type updateAnxietySituationSnapshotAdminResponseError = (updateAnxietySituationSnapshotAdminResponse403TextPlain | updateAnxietySituationSnapshotAdminResponse403ApplicationJson | updateAnxietySituationSnapshotAdminResponse403TextJson | updateAnxietySituationSnapshotAdminResponse404TextPlain | updateAnxietySituationSnapshotAdminResponse404ApplicationJson | updateAnxietySituationSnapshotAdminResponse404TextJson) & {
+  headers: Headers;
+};
+
+export type updateAnxietySituationSnapshotAdminResponse = (updateAnxietySituationSnapshotAdminResponseSuccess | updateAnxietySituationSnapshotAdminResponseError)
+
+
+export type deleteAnxietySituationSnapshotAdminResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteAnxietySituationSnapshotAdminResponse403TextPlain = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type deleteAnxietySituationSnapshotAdminResponse403ApplicationJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type deleteAnxietySituationSnapshotAdminResponse403TextJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type deleteAnxietySituationSnapshotAdminResponse404TextPlain = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteAnxietySituationSnapshotAdminResponse404ApplicationJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteAnxietySituationSnapshotAdminResponse404TextJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteAnxietySituationSnapshotAdminResponseSuccess = (deleteAnxietySituationSnapshotAdminResponse204) & {
+  headers: Headers;
+};
+export type deleteAnxietySituationSnapshotAdminResponseError = (deleteAnxietySituationSnapshotAdminResponse403TextPlain | deleteAnxietySituationSnapshotAdminResponse403ApplicationJson | deleteAnxietySituationSnapshotAdminResponse403TextJson | deleteAnxietySituationSnapshotAdminResponse404TextPlain | deleteAnxietySituationSnapshotAdminResponse404ApplicationJson | deleteAnxietySituationSnapshotAdminResponse404TextJson) & {
+  headers: Headers;
+};
+
+export type deleteAnxietySituationSnapshotAdminResponse = (deleteAnxietySituationSnapshotAdminResponseSuccess | deleteAnxietySituationSnapshotAdminResponseError)
+
+
+export type deleteMyAnxietySituationSnapshotResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteMyAnxietySituationSnapshotResponse404TextPlain = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteMyAnxietySituationSnapshotResponse404ApplicationJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteMyAnxietySituationSnapshotResponse404TextJson = {
+  data: ProblemDetails
+  status: 404
+}
+
+export type deleteMyAnxietySituationSnapshotResponseSuccess = (deleteMyAnxietySituationSnapshotResponse204) & {
+  headers: Headers;
+};
+export type deleteMyAnxietySituationSnapshotResponseError = (deleteMyAnxietySituationSnapshotResponse404TextPlain | deleteMyAnxietySituationSnapshotResponse404ApplicationJson | deleteMyAnxietySituationSnapshotResponse404TextJson) & {
+  headers: Headers;
+};
+
+export type deleteMyAnxietySituationSnapshotResponse = (deleteMyAnxietySituationSnapshotResponseSuccess | deleteMyAnxietySituationSnapshotResponseError)
 
 

@@ -1,12 +1,10 @@
-import { getAnxietySituationGetAnxietySituations } from '$clients/generated/anxiety-situation/anxiety-situation';
+import { anxietySituationApi } from '$clients/api';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/')({
   component: Home,
   loader: async () => {
-    // TODO WHAT IS WITH THESE NAMES?
-    // TODO WHERE ARE MY CLIENTS
-    const response = await getAnxietySituationGetAnxietySituations();
+    const response = await anxietySituationApi.getAnxietySituations();
     console.log('RESPONSE', JSON.stringify(response.data));
   },
 });

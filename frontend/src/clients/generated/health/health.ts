@@ -8,21 +8,16 @@ import type {
   ProblemDetails
 } from '../problemDetails.ts';
 
-import { customFetch } from '../../custom-fetch.ts';
 
-export type getHealthIsHealthResponse200 = {
-  data: void
-  status: 200
-}
+export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
+export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
+export type HTTPStatusCode3xx = 300 | 301 | 302 | 303 | 304 | 305 | 307 | 308;
+export type HTTPStatusCode4xx = 400 | 401 | 402 | 403 | 404 | 405 | 406 | 407 | 408 | 409 | 410 | 411 | 412 | 413 | 414 | 415 | 416 | 417 | 418 | 419 | 420 | 421 | 422 | 423 | 424 | 426 | 428 | 429 | 431 | 451;
+export type HTTPStatusCode5xx = 500 | 501 | 502 | 503 | 504 | 505 | 507 | 511;
+export type HTTPStatusCodes = HTTPStatusCode1xx | HTTPStatusCode2xx | HTTPStatusCode3xx | HTTPStatusCode4xx | HTTPStatusCode5xx;
 
-export type getHealthIsHealthResponseSuccess = (getHealthIsHealthResponse200) & {
-  headers: Headers;
-};
-;
-
-export type getHealthIsHealthResponse = (getHealthIsHealthResponseSuccess)
-
-export const getGetHealthIsHealthUrl = () => {
+export const getCreateHealthApi = (fetchFn: typeof globalThis.fetch = fetch) => {
+const getIsHealthUrl = () => {
 
 
 
@@ -30,63 +25,26 @@ export const getGetHealthIsHealthUrl = () => {
   return `/api/proxy/Health/IsHealth`
 }
 
-export const getHealthIsHealth = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHealthIsHealthResponse> => {
+const isHealth = async ( options?: RequestInit): Promise<isHealthResponse> => {
 
-  return customFetch<getHealthIsHealthResponse>(getGetHealthIsHealthUrl(),
+  const res = await fetchFn(getIsHealthUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
 
 
-export type getHealthIsUserResponse200 = {
-  data: void
-  status: 200
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: isHealthResponse['data'] = body ? JSON.parse(body) : undefined
+  return { data, status: res.status, headers: res.headers } as isHealthResponse
 }
 
-export type getHealthIsUserResponse401TextPlain = {
-  data: ProblemDetails
-  status: 401
-}
 
-export type getHealthIsUserResponse401ApplicationJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type getHealthIsUserResponse401TextJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type getHealthIsUserResponse403TextPlain = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getHealthIsUserResponse403ApplicationJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getHealthIsUserResponse403TextJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getHealthIsUserResponseSuccess = (getHealthIsUserResponse200) & {
-  headers: Headers;
-};
-export type getHealthIsUserResponseError = (getHealthIsUserResponse401TextPlain | getHealthIsUserResponse401ApplicationJson | getHealthIsUserResponse401TextJson | getHealthIsUserResponse403TextPlain | getHealthIsUserResponse403ApplicationJson | getHealthIsUserResponse403TextJson) & {
-  headers: Headers;
-};
-
-export type getHealthIsUserResponse = (getHealthIsUserResponseSuccess | getHealthIsUserResponseError)
-
-export const getGetHealthIsUserUrl = () => {
+const getIsUserUrl = () => {
 
 
 
@@ -94,63 +52,26 @@ export const getGetHealthIsUserUrl = () => {
   return `/api/proxy/Health/IsUser`
 }
 
-export const getHealthIsUser = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHealthIsUserResponse> => {
+const isUser = async ( options?: RequestInit): Promise<isUserResponse> => {
 
-  return customFetch<getHealthIsUserResponse>(getGetHealthIsUserUrl(),
+  const res = await fetchFn(getIsUserUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
 
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-export type getHealthIsAdminResponse200 = {
-  data: void
-  status: 200
+  const data: isUserResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
+  return { data, status: res.status, headers: res.headers } as isUserResponse
 }
 
-export type getHealthIsAdminResponse401TextPlain = {
-  data: ProblemDetails
-  status: 401
-}
 
-export type getHealthIsAdminResponse401ApplicationJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type getHealthIsAdminResponse401TextJson = {
-  data: ProblemDetails
-  status: 401
-}
-
-export type getHealthIsAdminResponse403TextPlain = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getHealthIsAdminResponse403ApplicationJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getHealthIsAdminResponse403TextJson = {
-  data: ProblemDetails
-  status: 403
-}
-
-export type getHealthIsAdminResponseSuccess = (getHealthIsAdminResponse200) & {
-  headers: Headers;
-};
-export type getHealthIsAdminResponseError = (getHealthIsAdminResponse401TextPlain | getHealthIsAdminResponse401ApplicationJson | getHealthIsAdminResponse401TextJson | getHealthIsAdminResponse403TextPlain | getHealthIsAdminResponse403ApplicationJson | getHealthIsAdminResponse403TextJson) & {
-  headers: Headers;
-};
-
-export type getHealthIsAdminResponse = (getHealthIsAdminResponseSuccess | getHealthIsAdminResponseError)
-
-export const getGetHealthIsAdminUrl = () => {
+const getIsAdminUrl = () => {
 
 
 
@@ -158,15 +79,128 @@ export const getGetHealthIsAdminUrl = () => {
   return `/api/proxy/Health/IsAdmin`
 }
 
-export const getHealthIsAdmin = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHealthIsAdminResponse> => {
+const isAdmin = async ( options?: RequestInit): Promise<isAdminResponse> => {
 
-  return customFetch<getHealthIsAdminResponse>(getGetHealthIsAdminUrl(),
+  const res = await fetchFn(getIsAdminUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-);}
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: isAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
+  return { data, status: res.status, headers: res.headers } as isAdminResponse
+}
+
+
+return { isHealth, getIsHealthUrl, isUser, getIsUserUrl, isAdmin, getIsAdminUrl };
+};
+
+export type isHealthResponse200 = {
+  data: void
+  status: 200
+}
+
+export type isHealthResponseSuccess = (isHealthResponse200) & {
+  headers: Headers;
+};
+;
+
+export type isHealthResponse = (isHealthResponseSuccess)
+
+
+export type isUserResponse200 = {
+  data: void
+  status: 200
+}
+
+export type isUserResponse401TextPlain = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type isUserResponse401ApplicationJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type isUserResponse401TextJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type isUserResponse403TextPlain = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type isUserResponse403ApplicationJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type isUserResponse403TextJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type isUserResponseSuccess = (isUserResponse200) & {
+  headers: Headers;
+};
+export type isUserResponseError = (isUserResponse401TextPlain | isUserResponse401ApplicationJson | isUserResponse401TextJson | isUserResponse403TextPlain | isUserResponse403ApplicationJson | isUserResponse403TextJson) & {
+  headers: Headers;
+};
+
+export type isUserResponse = (isUserResponseSuccess | isUserResponseError)
+
+
+export type isAdminResponse200 = {
+  data: void
+  status: 200
+}
+
+export type isAdminResponse401TextPlain = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type isAdminResponse401ApplicationJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type isAdminResponse401TextJson = {
+  data: ProblemDetails
+  status: 401
+}
+
+export type isAdminResponse403TextPlain = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type isAdminResponse403ApplicationJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type isAdminResponse403TextJson = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type isAdminResponseSuccess = (isAdminResponse200) & {
+  headers: Headers;
+};
+export type isAdminResponseError = (isAdminResponse401TextPlain | isAdminResponse401ApplicationJson | isAdminResponse401TextJson | isAdminResponse403TextPlain | isAdminResponse403ApplicationJson | isAdminResponse403TextJson) & {
+  headers: Headers;
+};
+
+export type isAdminResponse = (isAdminResponseSuccess | isAdminResponseError)
 
 
