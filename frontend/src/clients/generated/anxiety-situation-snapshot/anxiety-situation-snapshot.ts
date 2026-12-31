@@ -5,12 +5,24 @@
  * OpenAPI spec version: 1.0.0
  */
 import type {
-  AnxietySituationSnapshotDto,
-  CreateMyAnxietySituationSnapshotInputDto,
-  ProblemDetails,
-  UpdateAnxietySituationSnapshotInputDto,
+  AnxietySituationSnapshotDto
+} from '../anxietySituationSnapshotDto.ts';
+
+import type {
+  CreateMyAnxietySituationSnapshotInputDto
+} from '../createMyAnxietySituationSnapshotInputDto.ts';
+
+import type {
+  ProblemDetails
+} from '../problemDetails.ts';
+
+import type {
+  UpdateAnxietySituationSnapshotInputDto
+} from '../updateAnxietySituationSnapshotInputDto.ts';
+
+import type {
   UpdateMyAnxietySituationSnapshotInputDto
-} from './..';
+} from '../updateMyAnxietySituationSnapshotInputDto.ts';
 
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]) => {

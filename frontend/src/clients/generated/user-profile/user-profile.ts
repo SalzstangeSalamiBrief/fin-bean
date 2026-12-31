@@ -6,7 +6,7 @@
  */
 import type {
   UserProfile
-} from './..';
+} from '../userProfile.ts';
 
 
 export type getUserProfileGetUserProfilesResponse200TextPlain = {

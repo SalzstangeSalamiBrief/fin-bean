@@ -6,7 +6,7 @@
  */
 import type {
   ProblemDetails
-} from './..';
+} from '../problemDetails.ts';
 
 
 export type getHealthIsHealthResponse200 = {

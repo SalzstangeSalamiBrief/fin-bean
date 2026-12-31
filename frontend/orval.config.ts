@@ -4,6 +4,7 @@ export default defineConfig({
   // TODO NAME API
   petstore: {
     output: {
+      indexFiles: false,
       mode: 'tags-split',
       target: 'src/clients/generated/client.ts',
       schemas: 'src/clients/generated/',
