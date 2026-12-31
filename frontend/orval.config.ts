@@ -1,8 +1,7 @@
 import { defineConfig } from 'orval';
 
 export default defineConfig({
-  // TODO NAME API
-  petstore: {
+  finBeanApi: {
     output: {
       indexFiles: false,
       mode: 'tags-split',

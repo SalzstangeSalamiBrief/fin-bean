@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FinBean.Exceptions.Exceptions;
 
-// TODO AUTH EXCEPTIOn
 public class FinBeanBaseException : Exception
 {
     private readonly HttpStatusCode _statusCode;

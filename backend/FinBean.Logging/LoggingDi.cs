@@ -8,7 +8,6 @@ public static class LoggingDi
 {
     extension(IServiceCollection services)
     {
-        // TODO ADD LOG CONTEXT WITH CORELATION ID
         public IServiceCollection AddAppLogging()
         {
             services.AddSerilog((serviceProvider, config) =>

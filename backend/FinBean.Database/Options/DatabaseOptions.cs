@@ -2,7 +2,6 @@
 
 namespace FinBean.Database.Options;
 
-// TODO NEW MIGRATION
 public class DatabaseOptions
 {
     [Required]
