@@ -16,6 +16,10 @@ fish_add_path ~/.dotnet/tools
 dotnet ef --version
 ```
 
+## create/update db
+
+dotnet ef database update --project FinBean.Database --startup-project FinBean.Api
+
 ## Remove migrations
 
 ```fish

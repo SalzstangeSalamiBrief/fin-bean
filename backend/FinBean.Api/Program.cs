@@ -68,6 +68,11 @@ try
     logger.Information("Run app");
     app.Run();
 }
+catch (HostAbortedException)
+{
+    // Thrown on purpose by EF Core tooling (dotnet ef ...) after it has built the host.
+    logger.Information("Host aborted by tooling");
+}
 catch (Exception exception)
 {
     logger.Error(exception, "Host terminated unexpectedly");

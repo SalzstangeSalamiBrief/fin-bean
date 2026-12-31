@@ -8,6 +8,7 @@ import type {
   UserProfile
 } from '../userProfile.ts';
 
+import { customFetch } from '../../custom-fetch.ts';
 
 export type getUserProfileGetUserProfilesResponse200TextPlain = {
   data: UserProfile[]
@@ -36,25 +37,18 @@ export const getGetUserProfileGetUserProfilesUrl = () => {
 
 
 
-  return `http://localhost:5129/UserProfile/GetUserProfiles`
+  return `/api/proxy/UserProfile/GetUserProfiles`
 }
 
-export const getUserProfileGetUserProfiles = async ( options?: RequestInit): Promise<getUserProfileGetUserProfilesResponse> => {
+export const getUserProfileGetUserProfiles = async ( options?: Parameters<typeof customFetch>[1]): Promise<getUserProfileGetUserProfilesResponse> => {
 
-  const res = await fetch(getGetUserProfileGetUserProfilesUrl(),
+  return customFetch<getUserProfileGetUserProfilesResponse>(getGetUserProfileGetUserProfilesUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getUserProfileGetUserProfilesResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as getUserProfileGetUserProfilesResponse
-}
+);}
 
 

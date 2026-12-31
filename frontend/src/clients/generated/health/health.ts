@@ -8,6 +8,7 @@ import type {
   ProblemDetails
 } from '../problemDetails.ts';
 
+import { customFetch } from '../../custom-fetch.ts';
 
 export type getHealthIsHealthResponse200 = {
   data: void
@@ -26,26 +27,19 @@ export const getGetHealthIsHealthUrl = () => {
 
 
 
-  return `http://localhost:5129/Health/IsHealth`
+  return `/api/proxy/Health/IsHealth`
 }
 
-export const getHealthIsHealth = async ( options?: RequestInit): Promise<getHealthIsHealthResponse> => {
+export const getHealthIsHealth = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHealthIsHealthResponse> => {
 
-  const res = await fetch(getGetHealthIsHealthUrl(),
+  return customFetch<getHealthIsHealthResponse>(getGetHealthIsHealthUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getHealthIsHealthResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as getHealthIsHealthResponse
-}
+);}
 
 
 export type getHealthIsUserResponse200 = {
@@ -97,26 +91,19 @@ export const getGetHealthIsUserUrl = () => {
 
 
 
-  return `http://localhost:5129/Health/IsUser`
+  return `/api/proxy/Health/IsUser`
 }
 
-export const getHealthIsUser = async ( options?: RequestInit): Promise<getHealthIsUserResponse> => {
+export const getHealthIsUser = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHealthIsUserResponse> => {
 
-  const res = await fetch(getGetHealthIsUserUrl(),
+  return customFetch<getHealthIsUserResponse>(getGetHealthIsUserUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getHealthIsUserResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
-  return { data, status: res.status, headers: res.headers } as getHealthIsUserResponse
-}
+);}
 
 
 export type getHealthIsAdminResponse200 = {
@@ -168,25 +155,18 @@ export const getGetHealthIsAdminUrl = () => {
 
 
 
-  return `http://localhost:5129/Health/IsAdmin`
+  return `/api/proxy/Health/IsAdmin`
 }
 
-export const getHealthIsAdmin = async ( options?: RequestInit): Promise<getHealthIsAdminResponse> => {
+export const getHealthIsAdmin = async ( options?: Parameters<typeof customFetch>[1]): Promise<getHealthIsAdminResponse> => {
 
-  const res = await fetch(getGetHealthIsAdminUrl(),
+  return customFetch<getHealthIsAdminResponse>(getGetHealthIsAdminUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getHealthIsAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
-  return { data, status: res.status, headers: res.headers } as getHealthIsAdminResponse
-}
+);}
 
 

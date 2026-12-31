@@ -24,6 +24,7 @@ import type {
   UpdateMyAnxietySituationSnapshotInputDto
 } from '../updateMyAnxietySituationSnapshotInputDto.ts';
 
+import { customFetch } from '../../custom-fetch.ts';
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]) => {
   const seen = new Set<string>();
@@ -89,26 +90,19 @@ export const getGetAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminUrl 
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/GetAnxietySituationSnapshots/admin`
+  return `/api/proxy/AnxietySituationSnapshot/GetAnxietySituationSnapshots/admin`
 }
 
-export const getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdmin = async ( options?: RequestInit): Promise<getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse> => {
+export const getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdmin = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse> => {
 
-  const res = await fetch(getGetAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminUrl(),
+  return customFetch<getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse>(getGetAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as getAnxietySituationSnapshotGetAnxietySituationSnapshotsAdminResponse
-}
+);}
 
 
 export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse200TextPlain = {
@@ -138,26 +132,19 @@ export const getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotsUrl = (
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/GetMyAnxietySituationSnapshots`
+  return `/api/proxy/AnxietySituationSnapshot/GetMyAnxietySituationSnapshots`
 }
 
-export const getAnxietySituationSnapshotGetMyAnxietySituationSnapshots = async ( options?: RequestInit): Promise<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse> => {
+export const getAnxietySituationSnapshotGetMyAnxietySituationSnapshots = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse> => {
 
-  const res = await fetch(getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotsUrl(),
+  return customFetch<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse>(getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotsUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as getAnxietySituationSnapshotGetMyAnxietySituationSnapshotsResponse
-}
+);}
 
 
 export type getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse200TextPlain = {
@@ -219,26 +206,19 @@ export const getGetAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminI
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/GetAnxietySituationSnapshotById/admin/${id}`
+  return `/api/proxy/AnxietySituationSnapshot/GetAnxietySituationSnapshotById/admin/${id}`
 }
 
-export const getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminId = async (id: number, options?: RequestInit): Promise<getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse> => {
+export const getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse> => {
 
-  const res = await fetch(getGetAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdUrl(id),
+  return customFetch<getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse>(getGetAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdUrl(id),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as getAnxietySituationSnapshotGetAnxietySituationSnapshotByIdAdminIdResponse
-}
+);}
 
 
 export type getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse200TextPlain = {
@@ -285,26 +265,19 @@ export const getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdUr
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/GetMyAnxietySituationSnapshotById/${id}`
+  return `/api/proxy/AnxietySituationSnapshot/GetMyAnxietySituationSnapshotById/${id}`
 }
 
-export const getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdId = async (id: number, options?: RequestInit): Promise<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse> => {
+export const getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse> => {
 
-  const res = await fetch(getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdUrl(id),
+  return customFetch<getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse>(getGetAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdUrl(id),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as getAnxietySituationSnapshotGetMyAnxietySituationSnapshotByIdIdResponse
-}
+);}
 
 
 export type postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse201TextPlain = {
@@ -351,26 +324,19 @@ export const getPostAnxietySituationSnapshotCreateMyAnxietySituationSnapshotUrl 
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/CreateMyAnxietySituationSnapshot`
+  return `/api/proxy/AnxietySituationSnapshot/CreateMyAnxietySituationSnapshot`
 }
 
-export const postAnxietySituationSnapshotCreateMyAnxietySituationSnapshot = async (createMyAnxietySituationSnapshotInputDto: CreateMyAnxietySituationSnapshotInputDto, options?: RequestInit): Promise<postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse> => {
+export const postAnxietySituationSnapshotCreateMyAnxietySituationSnapshot = async (createMyAnxietySituationSnapshotInputDto: CreateMyAnxietySituationSnapshotInputDto, options?: Parameters<typeof customFetch>[1]): Promise<postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse> => {
 
-  const res = await fetch(getPostAnxietySituationSnapshotCreateMyAnxietySituationSnapshotUrl(),
+  return customFetch<postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse>(getPostAnxietySituationSnapshotCreateMyAnxietySituationSnapshotUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(createMyAnxietySituationSnapshotInputDto)
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as postAnxietySituationSnapshotCreateMyAnxietySituationSnapshotResponse
-}
+);}
 
 
 export type patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse200TextPlain = {
@@ -417,26 +383,19 @@ export const getPatchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotUrl
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/UpdateMyAnxietySituationSnapshot`
+  return `/api/proxy/AnxietySituationSnapshot/UpdateMyAnxietySituationSnapshot`
 }
 
-export const patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshot = async (updateMyAnxietySituationSnapshotInputDto: UpdateMyAnxietySituationSnapshotInputDto, options?: RequestInit): Promise<patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse> => {
+export const patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshot = async (updateMyAnxietySituationSnapshotInputDto: UpdateMyAnxietySituationSnapshotInputDto, options?: Parameters<typeof customFetch>[1]): Promise<patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse> => {
 
-  const res = await fetch(getPatchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotUrl(),
+  return customFetch<patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse>(getPatchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotUrl(),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(updateMyAnxietySituationSnapshotInputDto)
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as patchAnxietySituationSnapshotUpdateMyAnxietySituationSnapshotResponse
-}
+);}
 
 
 export type patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse200TextPlain = {
@@ -498,26 +457,19 @@ export const getPatchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdmin
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/UpdateAnxietySituationSnapshot/admin`
+  return `/api/proxy/AnxietySituationSnapshot/UpdateAnxietySituationSnapshot/admin`
 }
 
-export const patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdmin = async (updateAnxietySituationSnapshotInputDto: UpdateAnxietySituationSnapshotInputDto, options?: RequestInit): Promise<patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse> => {
+export const patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdmin = async (updateAnxietySituationSnapshotInputDto: UpdateAnxietySituationSnapshotInputDto, options?: Parameters<typeof customFetch>[1]): Promise<patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse> => {
 
-  const res = await fetch(getPatchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminUrl(),
+  return customFetch<patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse>(getPatchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminUrl(),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(updateAnxietySituationSnapshotInputDto)
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
-  return { data, status: res.status, headers: res.headers } as patchAnxietySituationSnapshotUpdateAnxietySituationSnapshotAdminResponse
-}
+);}
 
 
 export type deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse204 = {
@@ -569,26 +521,19 @@ export const getDeleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdmi
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/DeleteAnxietySituationSnapshot/admin/${id}`
+  return `/api/proxy/AnxietySituationSnapshot/DeleteAnxietySituationSnapshot/admin/${id}`
 }
 
-export const deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminId = async (id: number, options?: RequestInit): Promise<deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse> => {
+export const deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse> => {
 
-  const res = await fetch(getDeleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdUrl(id),
+  return customFetch<deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse>(getDeleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdUrl(id),
   {
     ...options,
     method: 'DELETE'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteAnxietySituationSnapshotDeleteAnxietySituationSnapshotAdminIdResponse
-}
+);}
 
 
 export type deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse204 = {
@@ -625,25 +570,18 @@ export const getDeleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotId
 
 
 
-  return `http://localhost:5129/AnxietySituationSnapshot/DeleteMyAnxietySituationSnapshot/${id}`
+  return `/api/proxy/AnxietySituationSnapshot/DeleteMyAnxietySituationSnapshot/${id}`
 }
 
-export const deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotId = async (id: number, options?: RequestInit): Promise<deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse> => {
+export const deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotId = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse> => {
 
-  const res = await fetch(getDeleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdUrl(id),
+  return customFetch<deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse>(getDeleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdUrl(id),
   {
     ...options,
     method: 'DELETE'
 
 
   }
-)
-
-  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteAnxietySituationSnapshotDeleteMyAnxietySituationSnapshotIdResponse
-}
+);}
 
 

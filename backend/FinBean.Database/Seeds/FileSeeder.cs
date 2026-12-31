@@ -8,7 +8,9 @@ public class FileSeeder
 
     public static string ReadSeed(string fileName)
     {
-        var resourceName = $"Seeds.{fileName}";
+        // Embedded resource names are "<RootNamespace>.<folder>.<file>", e.g.
+        // "FinBean.Database.Seeds.1_InitialAnxietySituations.sql".
+        var resourceName = $"{typeof(FileSeeder).Namespace}.{fileName}";
 
         using var stream = Assembly.GetManifestResourceStream(resourceName);
         if (stream == null)

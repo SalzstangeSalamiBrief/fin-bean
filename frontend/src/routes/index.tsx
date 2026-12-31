@@ -1,6 +1,15 @@
+import { getAnxietySituationGetAnxietySituations } from '$clients/generated/anxiety-situation/anxiety-situation';
 import { createFileRoute } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/')({ component: Home });
+export const Route = createFileRoute('/')({
+  component: Home,
+  loader: async () => {
+    // TODO WHAT IS WITH THESE NAMES?
+    // TODO WHERE ARE MY CLIENTS
+    const response = await getAnxietySituationGetAnxietySituations();
+    console.log('RESPONSE', JSON.stringify(response.data));
+  },
+});
 
 // oxlint-disable-next-line react/only-export-components
 function Home() {

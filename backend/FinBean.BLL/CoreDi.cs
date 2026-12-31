@@ -10,6 +10,7 @@ public static class CoreDi
         public IServiceCollection AddCoreServices()
         {
             services.AddScoped<AnxietySituationSnapshotService>();
+            services.AddScoped<AnxietySituationService>();
             return services;
         }
     }

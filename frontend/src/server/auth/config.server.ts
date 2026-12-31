@@ -28,6 +28,17 @@ export interface AuthConfig {
 
 let cachedConfig: AuthConfig | undefined;
 
+/** Server-only base URL of FinBean.Api, used by the /api/proxy route. */
+export function getApiBaseUrl(): string {
+  const parsed = httpUrl.safeParse(process.env.API_BASE_URL);
+
+  if (!parsed.success) {
+    throw new Error('Invalid API_BASE_URL. Check frontend/.env.');
+  }
+
+  return parsed.data;
+}
+
 /**
  * Server-only OIDC configuration. Never import this file from client code.
  * The client secret is read from the process environment and must not use
