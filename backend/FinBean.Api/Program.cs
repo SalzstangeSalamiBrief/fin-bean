@@ -1,39 +1,74 @@
+using FinBean.Api.Middlewares;
+using FinBean.Api.Options.HeaderOptions;
 using FinBean.Authentication;
 using FinBean.Core;
 using FinBean.Database;
 using FinBean.Exceptions.Middlewares;
+using FinBean.Logging;
+using FinBean.Logging.Utilities;
 using Scalar.AspNetCore;
 
-var builder = WebApplication.CreateBuilder(args);
+await using var logger = ConsoleLoggerUtility.GetNewConsoleLogger();
 
-// Add services to the container.
+try
+{
+    logger.Information("Starting web host");
+    var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDatabaseOptions().AddDatabaseContext().AddDatabaseRepositories();
-builder.Services.AddCoreServices();
-builder.Services.AddKeycloakOptions().AddKeycloakAuthentication().AddCurrentUserService();
-builder.Services.AddProblemDetails().AddExceptionHandler<ExceptionHandlerMiddleware>();
-builder.Services.AddControllers();
+    logger.Information("Add header options");
+    builder.Services.AddHeaderOptions();
+
+    logger.Information("Add logging");
+    builder.Services.AddAppLogging();
+
+    logger.Information("Add database");
+    builder.Services.AddDatabaseOptions().AddDatabaseContext().AddDatabaseRepositories();
+
+    logger.Information("Add authentication");
+    builder.Services.AddKeycloakOptions().AddKeycloakAuthentication().AddCurrentUserService();
+
+    logger.Information("Add services");
+    builder.Services.AddCoreServices();
+
+    logger.Information("Add problem details");
+    builder.Services.AddProblemDetails().AddExceptionHandler<ExceptionHandlerMiddleware>();
+
+    logger.Information("Add controllers");
+    builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+    logger.Information("Add openapi");
+    // TODO scalar
+    builder.Services.AddOpenApi();
 
-var app = builder.Build();
+    logger.Information("Build app");
+    var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.MapScalarApiReference();
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+        app.MapScalarApiReference();
+    }
+
+    logger.Information("Run add middlewares");
+    app.UseMiddleware<CorrelationIdMiddleware>();
+
+    app.UseExceptionHandler();
+    app.UseStatusCodePages();
+
+    app.UseHttpsRedirection();
+
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+
+    app.MapControllers();
+
+    logger.Information("Run app");
+    app.Run();
 }
-
-app.UseExceptionHandler();
-app.UseStatusCodePages();
-
-app.UseHttpsRedirection();
-
-app.UseAuthentication();
-app.UseAuthorization();
-
-
-app.MapControllers();
-
-app.Run();
+catch (Exception exception)
+{
+    logger.Error(exception, "Host terminated unexpectedly");
+    Environment.ExitCode = 1;
+}

@@ -1,10 +1,19 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-// TODO https://github.com/serilog/serilog
-// - File and console logging while development, open telemetry everytime time
-// - Write into DB in production
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Serilog;
+
 namespace FinBean.Logging;
 
 public static class LoggingDi
 {
-    extension (IServiceCollection services){}
+    extension(IServiceCollection services)
+    {
+        // TODO ADD LOG CONTEXT WITH CORELATION ID
+        public IServiceCollection AddAppLogging()
+        {
+            services.AddSerilog((serviceProvider, config) =>
+                config.ReadFrom.Configuration(serviceProvider.GetRequiredService<IConfiguration>()));
+            return services;
+        }
+    }
 }

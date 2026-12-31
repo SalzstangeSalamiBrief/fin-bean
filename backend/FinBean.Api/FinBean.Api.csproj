@@ -17,5 +17,6 @@
         <ProjectReference Include="..\FinBean.BLL\FinBean.BLL.csproj"/>
         <ProjectReference Include="..\FinBean.Database\FinBean.Database.csproj"/>
         <ProjectReference Include="..\FinBean.Exceptions\FinBean.Exceptions.csproj"/>
+        <ProjectReference Include="..\FinBean.Logging\FinBean.Logging.csproj"/>
     </ItemGroup>
 </Project>

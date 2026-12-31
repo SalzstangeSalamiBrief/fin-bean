@@ -158,6 +158,7 @@ export function startSession(tokens: TokenSet) {
   purgeExpired();
 
   const id = newId();
+  // TODO: SESSION IS CURRENTLY IN MEMORY => FOR PRODUCTION MAYBE USE A DATABASE OR REDIS
   sessions.set(id, {
     user: {
       sub: claims.sub,

@@ -214,3 +214,4 @@ appsettings.Development.json
 
 finbean-pg
 appsettings.Development.json
+Logs/

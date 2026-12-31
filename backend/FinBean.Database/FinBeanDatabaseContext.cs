@@ -56,13 +56,9 @@ public class FinBeanDatabaseContext(IOptions<DatabaseOptions> databaseOptions) :
     private void ValidateEntities()
     {
         foreach (var entry in ChangeTracker.Entries<BaseEntity>())
-        {
             if (entry.Entity is AnxietySituationSnapshot or AnxietySituation
                 && entry.State is EntityState.Added or EntityState.Modified)
-            {
                 Validator.ValidateObject(entry.Entity, new ValidationContext(entry.Entity), true);
-            }
-        }
     }
 
     private void ApplyAuditFields()
