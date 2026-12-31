@@ -9,7 +9,7 @@ export default defineConfig({
       schemas: 'src/clients/generated/',
       client: 'fetch',
       // TODO BASE URL
-      baseUrl: 'http://localhost:3000',
+      baseUrl: 'http://localhost:5129',
       mock: false,
       override: {
         enumGenerationType: 'enum',
@@ -17,7 +17,7 @@ export default defineConfig({
     },
     input: {
       // TODO URL OF THE SPEC FILE
-      target: 'http://localhost:3000/openapi.yaml',
+      target: 'http://localhost:5129/openapi/v1.json',
     },
   },
 });
