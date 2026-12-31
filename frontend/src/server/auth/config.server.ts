@@ -1,6 +1,14 @@
 import { z } from 'zod';
 
 const httpUrl = z.url({ protocol: /^https?$/ });
+const httpsUrl = z.url({ protocol: /^https$/ });
+
+/** Placeholder / known development secrets that must never be used in production. */
+const DEFAULT_SECRET_PATTERN = /^changeme/i;
+
+export function isProduction(): boolean {
+  return process.env.NODE_ENV === 'production';
+}
 
 const authEnvSchema = z.object({
   OIDC_ISSUER: httpUrl,
@@ -14,6 +22,17 @@ const authEnvSchema = z.object({
       'must be the real client secret, not a placeholder',
     ),
   OIDC_REDIRECT_URI: httpUrl,
+});
+
+// In production, tokens, the authorization code and the client secret must
+// never travel over plaintext HTTP, and development secrets must not be used.
+const productionAuthEnvSchema = authEnvSchema.extend({
+  OIDC_ISSUER: httpsUrl,
+  OIDC_REDIRECT_URI: httpsUrl,
+  OIDC_CLIENT_SECRET: authEnvSchema.shape.OIDC_CLIENT_SECRET.refine(
+    (value) => !DEFAULT_SECRET_PATTERN.test(value),
+    'must not be a default/development secret in production',
+  ),
 });
 
 type AuthEnv = z.infer<typeof authEnvSchema>;
@@ -30,10 +49,15 @@ let cachedConfig: AuthConfig | undefined;
 
 /** Server-only base URL of FinBean.Api, used by the /api/proxy route. */
 export function getApiBaseUrl(): string {
-  const parsed = httpUrl.safeParse(process.env.API_BASE_URL);
+  // Bearer tokens are sent to this URL, so production requires https.
+  const parsed = (isProduction() ? httpsUrl : httpUrl).safeParse(
+    process.env.API_BASE_URL,
+  );
 
   if (!parsed.success) {
-    throw new Error('Invalid API_BASE_URL. Check frontend/.env.');
+    throw new Error(
+      `Invalid API_BASE_URL. Check frontend/.env${isProduction() ? ' (https is required in production)' : ''}.`,
+    );
   }
 
   return parsed.data;
@@ -49,7 +73,9 @@ export function getAuthConfig(): AuthConfig {
     return cachedConfig;
   }
 
-  const parsed = authEnvSchema.safeParse(process.env);
+  const parsed = (
+    isProduction() ? productionAuthEnvSchema : authEnvSchema
+  ).safeParse(process.env);
 
   if (!parsed.success) {
     // Only variable names and reasons are reported, never their values.

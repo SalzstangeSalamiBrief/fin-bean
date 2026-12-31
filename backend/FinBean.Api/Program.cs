@@ -54,8 +54,32 @@ try
     logger.Information("Run add middlewares");
     app.UseMiddleware<CorrelationIdMiddleware>();
 
+    // Headers are set in OnStarting because the exception handler clears the response (and any headers
+    // set earlier) when it handles an error. The API only returns JSON, so the CSP forbids everything;
+    // it is skipped in Development so the Scalar API reference keeps working.
+    var addCsp = !app.Environment.IsDevelopment();
+    app.Use((context, next) =>
+    {
+        context.Response.OnStarting(() =>
+        {
+            var headers = context.Response.Headers;
+            headers["X-Content-Type-Options"] = "nosniff";
+            headers["Referrer-Policy"] = "no-referrer";
+            headers["X-Frame-Options"] = "DENY";
+            headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
+            if (addCsp) headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'";
+
+            return Task.CompletedTask;
+        });
+
+        return next(context);
+    });
+
     app.UseExceptionHandler();
     app.UseStatusCodePages();
+
+    // HSTS is only sent outside Development (and is ignored for localhost by default).
+    if (!app.Environment.IsDevelopment()) app.UseHsts();
 
     app.UseHttpsRedirection();
 

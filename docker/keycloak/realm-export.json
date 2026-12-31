@@ -11,15 +11,37 @@
   "bruteForceProtected": true,
   "roles": {
     "realm": [
-      { "name": "User", "description": "Regular application user", "composite": false, "clientRole": false },
-      { "name": "Admin", "description": "Application administrator", "composite": false, "clientRole": false },
-      { "name": "offline_access", "description": "${role_offline-access}", "composite": false, "clientRole": false },
-      { "name": "uma_authorization", "description": "${role_uma_authorization}", "composite": false, "clientRole": false },
+      {
+        "name": "User",
+        "description": "Regular application user",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "Admin",
+        "description": "Application administrator",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "offline_access",
+        "description": "${role_offline-access}",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "uma_authorization",
+        "description": "${role_uma_authorization}",
+        "composite": false,
+        "clientRole": false
+      },
       {
         "name": "default-roles-finbean",
         "description": "${role_default-roles}",
         "composite": true,
-        "composites": { "realm": ["User", "offline_access", "uma_authorization"] },
+        "composites": {
+          "realm": ["User", "offline_access", "uma_authorization"]
+        },
         "clientRole": false
       }
     ]
@@ -38,7 +60,7 @@
       "protocol": "openid-connect",
       "publicClient": false,
       "clientAuthenticatorType": "client-secret",
-      "secret": "changeme-local-dev-secret",
+      "secret": "${FINBEAN_FRONTEND_CLIENT_SECRET}",
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
