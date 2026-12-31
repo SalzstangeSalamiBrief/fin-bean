@@ -1,4 +1,5 @@
 using FinBean.Api.Middlewares;
+using FinBean.Api.OpenApi;
 using FinBean.Api.Options.HeaderOptions;
 using FinBean.Authentication;
 using FinBean.Core;
@@ -37,8 +38,7 @@ try
     builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
     logger.Information("Add openapi");
-    // TODO scalar
-    builder.Services.AddOpenApi();
+    builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
 
     logger.Information("Build app");
     var app = builder.Build();
@@ -47,7 +47,8 @@ try
     if (app.Environment.IsDevelopment())
     {
         app.MapOpenApi();
-        app.MapScalarApiReference();
+        app.MapScalarApiReference(options =>
+            options.AddPreferredSecuritySchemes(BearerSecuritySchemeTransformer.SchemeName));
     }
 
     logger.Information("Run add middlewares");
